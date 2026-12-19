@@ -76,7 +76,7 @@ fun SelectableMessage(selection: Selection?, id: Long, content: @Composable () -
     if (selection == null) { content(); return }
     val active = selection.active
     val selected = id in selection
-    val tint by animateColorAsState(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent, label = "select")
+    val tint by animateColorAsState(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent, label = localized(alochat.app.R.string.select))
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(tint)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AnimatedVisibility(active, enter = expandHorizontally() + fadeIn(), exit = shrinkHorizontally() + fadeOut()) {
@@ -114,20 +114,20 @@ fun DeleteSelectedDialog(count: Int, forMeOption: Boolean, forEveryone: Boolean,
         title = { Text(title) },
         text = if (forMeOption) ({
             androidx.compose.foundation.layout.Column {
-                TextButton(onClick = { onDismiss(); onDelete(false) }, modifier = Modifier.fillMaxWidth()) { Text("Delete for me") }
+                TextButton(onClick = { onDismiss(); onDelete(false) }, modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.delete_for_me)) }
                 if (forEveryone) TextButton(
                     onClick = { onDismiss(); onDelete(true) },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                ) { Text("Delete for everyone") }
+                ) { Text(localized(alochat.app.R.string.delete_for_everyone)) }
             }
         }) else null,
         confirmButton = {
             if (!forMeOption) TextButton(
                 onClick = { onDismiss(); onDelete(true) },
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            ) { Text("Delete") }
+            ) { Text(localized(alochat.app.R.string.delete)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }

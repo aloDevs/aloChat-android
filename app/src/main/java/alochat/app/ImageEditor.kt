@@ -168,7 +168,7 @@ fun ImageEditorDialog(source: File, doneLabel: String = "Done", onDone: (File) -
         }
     }
     if (editingText) {
-        TextInputDialog("Text", overlay.text, maxLength = 120, allowEmpty = true, confirm = "Done",
+        TextInputDialog(localized(alochat.app.R.string.text), overlay.text, maxLength = 120, allowEmpty = true, confirm = localized(alochat.app.R.string.done),
             onConfirm = { overlay = overlay.copy(text = it.trim()) }, onDismiss = { editingText = false })
     }
     cropAspect?.let { aspect ->
@@ -277,7 +277,7 @@ private fun BrushPanel(color: Int, width: Float, canUndo: Boolean, onColor: (Int
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Brush", style = MaterialTheme.typography.labelLarge)
+            Text(localized(alochat.app.R.string.brush), style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.width(12.dp))
             androidx.compose.material3.Slider(width, onWidth, valueRange = 0.004f..0.04f, modifier = Modifier.weight(1f))
             IconButton(onClick = onUndo, enabled = canUndo) { Icon(Icons.AutoMirrored.Rounded.Undo, "Undo") }

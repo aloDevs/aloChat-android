@@ -1,5 +1,9 @@
 package alochat.core.ui
 
+import alochat.core.R
+
+import androidx.compose.ui.res.stringResource
+
 import androidx.core.graphics.createBitmap
 
 import android.graphics.Bitmap
@@ -141,7 +145,7 @@ fun ImageCropper(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        TextButton(onClick = onCancel) { Text("Cancel", color = Color.White) }
+                        TextButton(onClick = onCancel) { Text(stringResource(alochat.core.R.string.cancel), color = Color.White) }
                         Button(
                             onClick = {
                                 // map crop window back to bitmap coordinates
@@ -171,10 +175,10 @@ fun ImageCropper(
                                 onDone(f)
                             },
                             shapes = ButtonDefaults.shapes(),
-                        ) { Text("Done") }
+                        ) { Text(stringResource(alochat.core.R.string.done)) }
                     }
                     Text(
-                        "Move and zoom",
+                        stringResource(alochat.core.R.string.move_and_zoom),
                         color = Color.White,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(16.dp),

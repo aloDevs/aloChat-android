@@ -388,7 +388,7 @@ private fun Root(pendingNav: MutableStateFlow<String?>) {
                     else -> "image"
                 }
                 SaveMedia.save(app, ctx, src, kind, item.author ?: "aloChat")
-                }.onSuccess { snack.showSnackbar("Saved to gallery") }.onFailure { snack.showSnackbar(it.userMessage()) }
+                }.onSuccess { snack.showSnackbar(localized(alochat.app.R.string.saved_to_gallery)) }.onFailure { snack.showSnackbar(it.userMessage()) }
             }
         }
     }
@@ -446,22 +446,22 @@ private fun KeyUnlockDialog(onDone: () -> Unit) {
     AlertDialog(
         onDismissRequest = {},
         icon = { Icon(Icons.Rounded.Key, null) },
-        title = { Text("Unlock messages") },
+        title = { Text(localized(alochat.app.R.string.unlock_messages)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Enter your current password to restore the encryption key on this device.")
+                Text(localized(alochat.app.R.string.enter_your_current_password_to_restore_the_encryption_key_on_this_device))
                 PasswordField(password, { password = it }, "Current password")
                 if (needFallback) {
                     OutlinedTextField(
                         value = fallback,
                         onValueChange = { fallback = it },
-                        label = { Text("Old password or recovery code") },
+                        label = { Text(localized(alochat.app.R.string.old_password_or_recovery_code)) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 } else {
                     TextButton(onClick = { needFallback = true }) {
-                        Text("Changed password? Use recovery code or old password")
+                        Text(localized(alochat.app.R.string.changed_password_use_recovery_code_or_old_password))
                     }
                 }
                 if (error != null) Text(error!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
@@ -487,9 +487,9 @@ private fun KeyUnlockDialog(onDone: () -> Unit) {
                 },
                 enabled = password.isNotEmpty() && !busy,
                 shapes = ButtonDefaults.shapes(),
-            ) { Text("Unlock") }
+            ) { Text(localized(alochat.app.R.string.unlock)) }
         },
-        dismissButton = { TextButton(onClick = onDone) { Text("Later") } },
+        dismissButton = { TextButton(onClick = onDone) { Text(localized(alochat.app.R.string.later)) } },
     )
 }
 
@@ -499,7 +499,7 @@ private fun AccountSwitcher(onDismiss: () -> Unit) {
     val accounts by app.store.accounts.collectAsState()
     val me by app.store.me.collectAsState()
     androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
-        Text("Accounts", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+        Text(localized(alochat.app.R.string.accounts), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
         accounts.forEach { a ->
             androidx.compose.material3.ListItem(
                 leadingContent = { alochat.core.ui.Avatar(a.me.avatar, 40.dp) },
@@ -515,7 +515,7 @@ private fun AccountSwitcher(onDismiss: () -> Unit) {
         if (accounts.size < alochat.core.SessionStore.MAX) {
             androidx.compose.material3.ListItem(
                 leadingContent = { Icon(Icons.Rounded.PersonAdd, null) },
-                headlineContent = { Text("Add account") },
+                headlineContent = { Text(localized(alochat.app.R.string.add_account)) },
                 modifier = Modifier.clickable { onDismiss(); app.addingAccount.value = true },
             )
         }
@@ -527,7 +527,7 @@ private fun AccountSwitcher(onDismiss: () -> Unit) {
 private fun CreateSheet(nav: Nav, onDismiss: () -> Unit) {
     val flags by LocalContext.current.xd.flags.collectAsState()
     androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
-        Text("Create", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+        Text(localized(alochat.app.R.string.create), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
         listOf(
             Triple("Post", Icons.Rounded.Edit) { nav.compose() },
             Triple("Video", Icons.Rounded.Videocam) { nav.camera() },
@@ -817,13 +817,13 @@ private fun HomeScreen(nav: Nav, homeTick: Int = 0) {
         topBar = {
             Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
                 CenterAlignedTopAppBar(
-                    title = { Text("aloChat", fontWeight = FontWeight.Bold) },
+                    title = { Text(localized(alochat.app.R.string.alochat), fontWeight = FontWeight.Bold) },
                     actions = { androidx.compose.material3.IconButton(onClick = nav::search) { Icon(Icons.Rounded.Search, "Search") } },
                 )
                 PrimaryTabRow(selectedTabIndex = tab) {
-                    Tab(tab == 0, { pickTab(0) }, text = { Text("All") })
-                    Tab(tab == 1, { pickTab(1) }, text = { Text("Following") })
-                    Tab(tab == 2, { pickTab(2) }, text = { Text("Videos") })
+                    Tab(tab == 0, { pickTab(0) }, text = { Text(localized(alochat.app.R.string.all)) })
+                    Tab(tab == 1, { pickTab(1) }, text = { Text(localized(alochat.app.R.string.following)) })
+                    Tab(tab == 2, { pickTab(2) }, text = { Text(localized(alochat.app.R.string.videos)) })
                 }
             }
         },
@@ -887,7 +887,7 @@ private fun UpdateDialog() {
     val r = release ?: return
     AlertDialog(
         onDismissRequest = { if (progress == null) UpdateState.available.value = null },
-        title = { Text("Update available") },
+        title = { Text(localized(alochat.app.R.string.update_available)) },
         text = {
             Column {
                 Text("Version ${r.versionName} · ${bytes(r.size)}")
@@ -922,10 +922,10 @@ private fun UpdateDialog() {
                 },
                 enabled = progress == null,
                 shapes = ButtonDefaults.shapes(),
-            ) { Text("Update") }
+            ) { Text(localized(alochat.app.R.string.update)) }
         },
         dismissButton = {
-            TextButton(onClick = { UpdateState.available.value = null }, enabled = progress == null) { Text("Later") }
+            TextButton(onClick = { UpdateState.available.value = null }, enabled = progress == null) { Text(localized(alochat.app.R.string.later)) }
         },
     )
 }
@@ -941,10 +941,10 @@ private fun UsernameFixDialog(onDone: () -> Unit) {
     AlertDialog(
         onDismissRequest = {},
         icon = { Icon(Icons.Rounded.Edit, null) },
-        title = { Text("Update your username") },
+        title = { Text(localized(alochat.app.R.string.update_your_username)) },
         text = {
             Column {
-                Text("Usernames now use only English letters. Please choose a new one.")
+                Text(localized(alochat.app.R.string.usernames_now_use_only_english_letters_please_choose_a_new_one))
                 Spacer(Modifier.height(12.dp))
                 androidx.compose.material3.OutlinedTextField(
                     name, { if (it.length <= 32) name = it.trim().lowercase() },
@@ -974,8 +974,8 @@ private fun UsernameFixDialog(onDone: () -> Unit) {
                 },
                 enabled = ok && !busy,
                 shapes = ButtonDefaults.shapes(),
-            ) { Text("Update") }
+            ) { Text(localized(alochat.app.R.string.update)) }
         },
-        dismissButton = { TextButton(onClick = onDone) { Text("Not now") } },
+        dismissButton = { TextButton(onClick = onDone) { Text(localized(alochat.app.R.string.not_now)) } },
     )
 }

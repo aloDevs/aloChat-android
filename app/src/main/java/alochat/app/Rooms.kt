@@ -510,7 +510,7 @@ fun RoomScreen(cid: Long, nav: Nav) {
                             editing = editing,
                             onCancelEdit = { editing = null },
                             allowSchedule = me.admin,
-                            onSend = { t, media, at -> vm.send(t, media, at); if (at != null) snack.showSnackbar("Scheduled") },
+                            onSend = { t, media, at -> vm.send(t, media, at); if (at != null) snack.showSnackbar(localized(alochat.app.R.string.scheduled)) },
                             onEdit = { m, t -> vm.edit(m, t); editing = null },
                             onVoice = { f, ms, w -> vm.sendVoice(f, ms, w) },
                             onRound = { f, ms -> vm.sendRound(f, ms) },
@@ -536,7 +536,7 @@ fun RoomScreen(cid: Long, nav: Nav) {
                             Icon(Icons.Rounded.PushPin, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text("Pinned message", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                                Text(localized(alochat.app.R.string.pinned_message), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                                 Text(p.preview(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall)
                             }
                         }
@@ -600,7 +600,7 @@ fun RoomScreen(cid: Long, nav: Nav) {
     }
     reporting?.let { m ->
         ReportDialog(onReport = { r ->
-            scope.act(snack) { app.api.post<Ok>("/reports", json("target_type" to "chat_message", "target_id" to m.id, "reason" to r)); snack.showSnackbar("Reported") }
+            scope.act(snack) { app.api.post<Ok>("/reports", json("target_type" to "chat_message", "target_id" to m.id, "reason" to r)); snack.showSnackbar(localized(alochat.app.R.string.reported)) }
         }, onDismiss = { reporting = null })
     }
 }
@@ -726,7 +726,7 @@ private fun GroupBubble(
                                 val s = m.sender
                                 val mod = Modifier.padding(start = 10.dp, end = 10.dp, top = 4.dp).clickable { s?.let { nav.profile(it.id) } }
                                 if (s != null) alochat.core.ui.UserName(s, mod, style = MaterialTheme.typography.labelLarge, color = nameColor(s.id))
-                                else Text("Deleted account", style = MaterialTheme.typography.labelLarge, color = nameColor(0), modifier = mod)
+                                else Text(localized(alochat.app.R.string.deleted_account), style = MaterialTheme.typography.labelLarge, color = nameColor(0), modifier = mod)
                             }
                         },
                         bottom = {
@@ -909,7 +909,7 @@ private fun PollBox(p: alochat.core.ChatPoll, content: Color, onVote: (List<Int>
                 if (voted) LinearProgressIndicator(progress = { o.votes.toFloat() / total }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
             }
         }
-        if (p.multiple && !voted) TextButton(onClick = { onVote(picked.sorted()) }, enabled = picked.isNotEmpty()) { Text("Vote") }
+        if (p.multiple && !voted) TextButton(onClick = { onVote(picked.sorted()) }, enabled = picked.isNotEmpty()) { Text(localized(alochat.app.R.string.vote)) }
     }
 }
 
@@ -992,7 +992,7 @@ fun RoomComposer(
         if (editing != null) Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.Edit, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.width(8.dp))
-            Text("Editing", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+            Text(localized(alochat.app.R.string.editing), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
             TextAction("Cancel", { onCancelEdit(); field = TextFieldValue("") })
         }
         AttachmentStrip(att, Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp))
@@ -1048,10 +1048,10 @@ private fun PollDialog(onDismiss: () -> Unit, onCreate: (String, List<String>, B
     var multiple by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("New poll") },
+        title = { Text(localized(alochat.app.R.string.new_poll)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(question, { if (it.length <= 255) question = it }, label = { Text("Question") }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(question, { if (it.length <= 255) question = it }, label = { Text(localized(alochat.app.R.string.question)) }, modifier = Modifier.fillMaxWidth())
                 options.forEachIndexed { i, o ->
                     OutlinedTextField(
                         o, { if (it.length <= 100) options[i] = it }, label = { Text("Option ${i + 1}") }, singleLine = true,
@@ -1059,9 +1059,9 @@ private fun PollDialog(onDismiss: () -> Unit, onCreate: (String, List<String>, B
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                if (options.size < 10) TextButton(onClick = { options.add("") }) { Text("Add option") }
+                if (options.size < 10) TextButton(onClick = { options.add("") }) { Text(localized(alochat.app.R.string.add_option)) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Multiple answers", Modifier.weight(1f))
+                    Text(localized(alochat.app.R.string.multiple_answers), Modifier.weight(1f))
                     Switch(multiple, { multiple = it })
                 }
             }
@@ -1071,9 +1071,9 @@ private fun PollDialog(onDismiss: () -> Unit, onCreate: (String, List<String>, B
                 onClick = { onDismiss(); onCreate(question.trim(), options.map { it.trim() }, multiple) },
                 enabled = question.isNotBlank() && options.all { it.isNotBlank() },
                 shapes = ButtonDefaults.shapes(),
-            ) { Text("Create") }
+            ) { Text(localized(alochat.app.R.string.create)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }
 
@@ -1283,7 +1283,7 @@ fun CommentsScreen(postId: Long, nav: Nav) {
     }
     reporting?.let { m ->
         ReportDialog(onReport = { r ->
-            scope.act(snack) { app.api.post<Ok>("/reports", json("target_type" to "chat_message", "target_id" to m.id, "reason" to r)); snack.showSnackbar("Reported") }
+            scope.act(snack) { app.api.post<Ok>("/reports", json("target_type" to "chat_message", "target_id" to m.id, "reason" to r)); snack.showSnackbar(localized(alochat.app.R.string.reported)) }
         }, onDismiss = { reporting = null })
     }
 }

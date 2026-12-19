@@ -113,7 +113,7 @@ fun rememberAttachments(snack: SnackbarHostState): AttachmentState {
         val f = File(ctx.cacheDir, "camera/${System.nanoTime()}.jpg").apply { parentFile?.mkdirs() }
         val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
         shot = uri
-        runCatching { camera.launch(uri) }.onFailure { scope.launch { snack.showSnackbar("No camera app") } }
+        runCatching { camera.launch(uri) }.onFailure { scope.launch { snack.showSnackbar(localized(alochat.app.R.string.no_camera_app)) } }
     }
     val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) launchCamera() }
     return remember {

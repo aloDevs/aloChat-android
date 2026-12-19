@@ -154,8 +154,8 @@ fun SettingsScreen(nav: Nav) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             CollapsibleSection(
-                title = "Account",
-                subtitle = "Profile, password, active sessions",
+                title = localized(alochat.app.R.string.account),
+                subtitle = localized(alochat.app.R.string.profile_password_active_sessions),
                 icon = Icons.Rounded.Person,
             ) {
                 item { s -> SegmentRow(s, "Edit profile", Icons.Rounded.Person, chevron = true, onClick = nav::editProfile) }
@@ -164,14 +164,14 @@ fun SettingsScreen(nav: Nav) {
             }
 
             CollapsibleSection(
-                title = "Privacy",
+                title = localized(alochat.app.R.string.privacy),
                 subtitle = (if (me?.private == true) "Private" else "Public") + " · Messages: ${dmPolicyLabel(pv.messages)}",
                 icon = Icons.Rounded.Lock,
             ) {
                 item { s ->
                     SegmentRow(
                         s, "Private account", Icons.Rounded.Lock,
-                        subtitle = "Only approved followers see your posts and videos",
+                        subtitle = localized(alochat.app.R.string.only_approved_followers_see_your_posts_and_videos),
                         trailing = {
                             Switch(
                                 checked = me?.private == true,
@@ -203,7 +203,7 @@ fun SettingsScreen(nav: Nav) {
             }
 
             CollapsibleSection(
-                title = "Security & safety",
+                title = localized(alochat.app.R.string.security_safety),
                 subtitle = (if (me?.twofa == true) "2FA on" else "2FA off") + " · ${statusLabel(me?.strikes ?: 0)}",
                 icon = Icons.Rounded.Shield,
             ) {
@@ -216,13 +216,13 @@ fun SettingsScreen(nav: Nav) {
                     )
                 }
                 item { s -> SegmentRow(s, "Account status", Icons.Rounded.Shield, subtitle = statusLabel(me?.strikes ?: 0), chevron = true, onClick = nav::accountStatus) }
-                item { s -> SegmentRow(s, "My reports", Icons.Rounded.Flag, subtitle = "Results of reports you sent", chevron = true, onClick = nav::myReports) }
+                item { s -> SegmentRow(s, "My reports", Icons.Rounded.Flag, subtitle = localized(alochat.app.R.string.results_of_reports_you_sent), chevron = true, onClick = nav::myReports) }
                 item { s -> SegmentRow(s, "Support tickets", Icons.Rounded.SupportAgent, chevron = true, onClick = nav::tickets) }
             }
 
             CollapsibleSection(
-                title = "Notifications",
-                subtitle = "Push notifications delivered by Firebase",
+                title = localized(alochat.app.R.string.notifications),
+                subtitle = localized(alochat.app.R.string.push_notifications_delivered_by_firebase),
                 icon = Icons.Rounded.Notifications,
             ) {
                 item { s -> Toggle("Messages", "New direct and group messages", notificationPrefs.pushMessages) { v -> app.prefs.update { it.copy(pushMessages = v) } } }
@@ -231,7 +231,7 @@ fun SettingsScreen(nav: Nav) {
                 item { s ->
                     SegmentRow(
                         s, "Android notification settings", Icons.Rounded.Notifications,
-                        subtitle = "Sound, vibration and lock-screen visibility",
+                        subtitle = localized(alochat.app.R.string.sound_vibration_and_lock_screen_visibility),
                         chevron = true,
                         onClick = {
                             val intent = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -243,7 +243,7 @@ fun SettingsScreen(nav: Nav) {
             }
 
             CollapsibleSection(
-                title = "App",
+                title = localized(alochat.app.R.string.app),
                 subtitle = "Version ${BuildConfig.VERSION_NAME} · Scale ${(scale * 100).roundToInt()}%",
                 icon = Icons.Rounded.SystemUpdate,
             ) {
@@ -259,7 +259,7 @@ fun SettingsScreen(nav: Nav) {
                             scope.launch {
                                 val r = app.updater.check()
                                 checking = false
-                                if (r != null) UpdateState.available.value = r else snack.showSnackbar("You're up to date")
+                                if (r != null) UpdateState.available.value = r else snack.showSnackbar(localized(alochat.app.R.string.you_re_up_to_date))
                             }
                         },
                     )
@@ -268,22 +268,22 @@ fun SettingsScreen(nav: Nav) {
             }
 
             CollapsibleSection(
-                title = "Account actions",
-                subtitle = "Log out, deactivate or delete",
+                title = localized(alochat.app.R.string.account_actions),
+                subtitle = localized(alochat.app.R.string.log_out_deactivate_or_delete),
                 icon = Icons.AutoMirrored.Rounded.Logout,
             ) {
                 item { s -> SegmentRow(s, "Log out", Icons.AutoMirrored.Rounded.Logout, onClick = { confirmLogout = true }) }
                 item { s ->
                     SegmentRow(
                         s, "Deactivate account", Icons.Rounded.PauseCircle,
-                        subtitle = "Hide your profile and content. Sign in any time to restore it.",
+                        subtitle = localized(alochat.app.R.string.hide_your_profile_and_content_sign_in_any_time_to_restore_it),
                         onClick = { deactivating = true },
                     )
                 }
                 item { s ->
                     SegmentRow(
                         s, "Delete account", Icons.Rounded.DeleteForever,
-                        subtitle = "Deletes everything immediately. This can't be undone.",
+                        subtitle = localized(alochat.app.R.string.deletes_everything_immediately_this_can_t_be_undone),
                         danger = true,
                         onClick = { deleting = true },
                     )
@@ -323,7 +323,7 @@ fun SettingsScreen(nav: Nav) {
                     )
                 }
             },
-            confirmButton = { TextButton(onClick = { policyFor = null }) { Text("Close") } },
+            confirmButton = { TextButton(onClick = { policyFor = null }) { Text(localized(alochat.app.R.string.close)) } },
         )
     }
     twofaAsk?.let { on ->
@@ -331,8 +331,8 @@ fun SettingsScreen(nav: Nav) {
             twofaAsk = null
             scope.act(snack) { app.store.updateMe(app.api.post<Me>("/me/2fa", json("enabled" to true, "password" to pw, "method" to "pin", "pin" to pin))) }
         } else TextInputDialog(
-            title = "Turn off two-step verification",
-            label = "Password", confirm = "Turn off", singleLine = true, password = true, maxLength = 64,
+            title = localized(alochat.app.R.string.turn_off_two_step_verification),
+            label = localized(alochat.app.R.string.password), confirm = localized(alochat.app.R.string.turn_off), singleLine = true, password = true, maxLength = 64,
             onConfirm = { pw -> scope.act(snack) { app.store.updateMe(app.api.post<Me>("/me/2fa", json("enabled" to false, "password" to pw))) } },
             onDismiss = { twofaAsk = null },
         )
@@ -342,9 +342,9 @@ fun SettingsScreen(nav: Nav) {
     }
     if (deactivating) {
         TextInputDialog(
-            title = "Deactivate account",
-            label = "Password",
-            confirm = "Deactivate",
+            title = localized(alochat.app.R.string.deactivate_account),
+            label = localized(alochat.app.R.string.password),
+            confirm = localized(alochat.app.R.string.deactivate),
             singleLine = true,
             password = true,
             maxLength = 12,
@@ -359,9 +359,9 @@ fun SettingsScreen(nav: Nav) {
     }
     if (deleting) {
         TextInputDialog(
-            title = "Delete account",
-            label = "Password",
-            confirm = "Delete forever",
+            title = localized(alochat.app.R.string.delete_account),
+            label = localized(alochat.app.R.string.password),
+            confirm = localized(alochat.app.R.string.delete_forever),
             singleLine = true,
             password = true,
             maxLength = 12,
@@ -427,7 +427,7 @@ fun ChangePasswordScreen(nav: Nav) {
                     scope.act(snack) {
                         try {
                             app.account.changePassword(old, new)
-                            snack.showSnackbar("Password changed")
+                            snack.showSnackbar(localized(alochat.app.R.string.password_changed))
                             nav.back()
                         } finally {
                             busy = false
@@ -437,7 +437,7 @@ fun ChangePasswordScreen(nav: Nav) {
                 enabled = valid && !busy,
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth().height(52.dp),
-            ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text("Change password") }
+            ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text(localized(alochat.app.R.string.change_password)) }
         }
     }
 }
@@ -479,7 +479,7 @@ fun SessionsScreen(nav: Nav) {
                         onClick = { scope.act(snack) { app.api.delete<Ok>("/me/sessions"); load() } },
                         shapes = ButtonDefaults.shapes(),
                         modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    ) { Text("End all other sessions") }
+                    ) { Text(localized(alochat.app.R.string.end_all_other_sessions)) }
                 }
             }
         }
@@ -506,7 +506,7 @@ fun TicketsScreen(nav: Nav) {
             ExtendedFloatingActionButton(
                 onClick = nav::newTicket,
                 icon = { Icon(Icons.Rounded.Add, null) },
-                text = { Text("New ticket") },
+                text = { Text(localized(alochat.app.R.string.new_ticket)) },
             )
         },
     ) { pad ->
@@ -562,7 +562,7 @@ fun NewTicketScreen(nav: Nav, appeal: Boolean = false, onCreated: ((Ticket) -> U
             if (!appeal) {
                 OutlinedTextField(
                     subject, { if (it.length <= 120) subject = it },
-                    label = { Text("Subject") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    label = { Text(localized(alochat.app.R.string.subject)) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 )
             }
             OutlinedTextField(
@@ -590,7 +590,7 @@ fun NewTicketScreen(nav: Nav, appeal: Boolean = false, onCreated: ((Ticket) -> U
                 enabled = text.isNotBlank() && !busy,
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth().height(52.dp),
-            ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text("Send") }
+            ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text(localized(alochat.app.R.string.send)) }
         }
     }
 }
@@ -621,7 +621,7 @@ fun TicketScreen(id: Long, nav: Nav) {
                     ) {
                         TextField(
                             text, { if (it.length <= 4000) text = it },
-                            placeholder = { Text("Reply") },
+                            placeholder = { Text(localized(alochat.app.R.string.reply)) },
                             maxLines = 5,
                             shape = RoundedCornerShape(24.dp),
                             colors = TextFieldDefaults.colors(
@@ -668,7 +668,7 @@ fun TicketThread(t: Ticket, pad: PaddingValues, staffView: Boolean = false) {
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                 ) {
                     if (m.staff) {
-                        Text("Support", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(localized(alochat.app.R.string.support), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     }
                     Text(m.text, style = MaterialTheme.typography.bodyLarge)
                     Text(
@@ -705,7 +705,7 @@ private fun CollapsibleSection(
 ) {
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     val motion = MaterialTheme.motionScheme
-    val arrow by animateFloatAsState(if (expanded) 180f else 0f, motion.fastSpatialSpec(), label = "arrow")
+    val arrow by animateFloatAsState(if (expanded) 180f else 0f, motion.fastSpatialSpec(), label = localized(alochat.app.R.string.arrow))
     val headerShape = if (expanded) {
         androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomStart = 4.dp, bottomEnd = 4.dp)
     } else {
@@ -774,7 +774,7 @@ fun MyReportsScreen(nav: Nav) {
             when {
                 items == null -> alochat.core.ui.LoadingBox(Modifier.fillMaxSize())
                 items.isEmpty() -> Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), Alignment.Center) {
-                    Text("You haven't sent any reports", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(localized(alochat.app.R.string.you_haven_t_sent_any_reports), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 else -> {
                     val resolved = items.count { it.status == "resolved" }
@@ -799,7 +799,7 @@ fun MyReportsScreen(nav: Nav) {
                                 }
                             }
                         }
-                        alochat.core.ui.SegmentedGroup(title = "History") {
+                        alochat.core.ui.SegmentedGroup(title = localized(alochat.app.R.string.history)) {
                             items.forEach { r ->
                                 val statusText = when (r.status) {
                                     "resolved" -> "Content removed"
@@ -854,7 +854,7 @@ fun AccountStatusScreen(nav: Nav) {
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 ) {
                     Column(Modifier.padding(20.dp)) {
-                        Text("Read-only mode", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+                        Text(localized(alochat.app.R.string.read_only_mode), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onErrorContainer)
                         Spacer(Modifier.height(6.dp))
                         Text(
                             (if (ro.until != null) "Until ${fullDate(ro.until)}. " else "Until aloChat lifts it. ") +
@@ -921,7 +921,7 @@ fun AccountStatusScreen(nav: Nav) {
                             Icon(Icons.Rounded.Warning, null, tint = if (st.active) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                         },
                         trailingContent = if (st.active) {
-                            { TextButton(onClick = { appealing = st.id to st.summary }) { Text("Appeal") } }
+                            { TextButton(onClick = { appealing = st.id to st.summary }) { Text(localized(alochat.app.R.string.appeal)) } }
                         } else null,
                     )
                 }
@@ -933,14 +933,14 @@ fun AccountStatusScreen(nav: Nav) {
         var busy by remember(strikeId) { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { if (!busy) appealing = null },
-            title = { Text("Appeal strike") },
+            title = { Text(localized(alochat.app.R.string.appeal_strike)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(strikeSummary.ifBlank { "Strike" }, style = MaterialTheme.typography.bodyMedium)
                     OutlinedTextField(
                         value = text,
                         onValueChange = { text = it.take(4000) },
-                        label = { Text("Why should this strike be removed?") },
+                        label = { Text(localized(alochat.app.R.string.why_should_this_strike_be_removed)) },
                         minLines = 3,
                         maxLines = 6,
                         modifier = Modifier.fillMaxWidth(),
@@ -962,9 +962,9 @@ fun AccountStatusScreen(nav: Nav) {
                             }
                         }
                     },
-                ) { if (busy) LoadingIndicator(Modifier.size(20.dp)) else Text("Send") }
+                ) { if (busy) LoadingIndicator(Modifier.size(20.dp)) else Text(localized(alochat.app.R.string.send)) }
             },
-            dismissButton = { TextButton(enabled = !busy, onClick = { appealing = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(enabled = !busy, onClick = { appealing = null }) { Text(localized(alochat.app.R.string.cancel)) } },
         )
     }
 }
@@ -1010,7 +1010,7 @@ fun ExperimentalScreen(nav: Nav) {
                         if (!p.file.renameTo(dest)) { p.file.copyTo(dest, overwrite = true); p.file.delete() }
                     }
                     app.prefs.update { it.copy(fontName = p.name, fontStamp = System.currentTimeMillis()) }
-                    snack.showSnackbar("Font applied")
+                    snack.showSnackbar(localized(alochat.app.R.string.font_applied))
                 }
             },
             onDismiss = { p.file.delete(); preview = null },
@@ -1020,7 +1020,7 @@ fun ExperimentalScreen(nav: Nav) {
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState())) {
             SectionLabel("Font")
             ListItem(
-                headlineContent = { Text("App font") },
+                headlineContent = { Text(localized(alochat.app.R.string.app_font)) },
                 supportingContent = { Text(s.fontName ?: "Google Sans Flex (default)") },
                 trailingContent = { Icon(Icons.Rounded.FontDownload, null) },
                 modifier = Modifier.clickable {
@@ -1028,8 +1028,8 @@ fun ExperimentalScreen(nav: Nav) {
                 },
             )
             if (s.fontName != null) ListItem(
-                headlineContent = { Text("Reset font") },
-                supportingContent = { Text("Back to Google Sans Flex") },
+                headlineContent = { Text(localized(alochat.app.R.string.reset_font)) },
+                supportingContent = { Text(localized(alochat.app.R.string.back_to_google_sans_flex)) },
                 trailingContent = { Icon(Icons.Rounded.RestartAlt, null) },
                 modifier = Modifier.clickable {
                     app.prefs.fontFile.delete()
@@ -1110,20 +1110,20 @@ fun NoticeScreen(id: Long, text: String, strike: Boolean, date: String, nav: Nav
                     Column(Modifier.padding(16.dp).fillMaxWidth()) {
                         Text(title, style = MaterialTheme.typography.titleMedium, color = color)
                         Spacer(Modifier.height(8.dp))
-                        OutlinedButton(onClick = { nav.ticket(appeal.ticketId) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text("View appeal") }
+                        OutlinedButton(onClick = { nav.ticket(appeal.ticketId) }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.view_appeal)) }
                     }
                 }
             }
             when {
                 !loaded -> LoadingIndicator()
                 appeal == null && detail?.canAppeal == true ->
-                    Button(onClick = { appealing = true }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text("Submit an appeal") }
+                    Button(onClick = { appealing = true }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.submit_an_appeal)) }
             }
-            OutlinedButton(onClick = nav::accountStatus, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text("Account status") }
+            OutlinedButton(onClick = nav::accountStatus, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.account_status)) }
         }
     }
     if (appealing) {
-        TextInputDialog("Appeal", label = "Why was this a mistake?", confirm = "Send", onConfirm = { msg ->
+        TextInputDialog(localized(alochat.app.R.string.appeal), label = localized(alochat.app.R.string.why_was_this_a_mistake), confirm = localized(alochat.app.R.string.send), onConfirm = { msg ->
             scope.act(snack) {
                 val t: Ticket = app.api.post("/tickets", json("kind" to "content", "notice_id" to id, "text" to msg))
                 tick++
@@ -1138,7 +1138,7 @@ fun NoticeScreen(id: Long, text: String, strike: Boolean, date: String, nav: Nav
 private fun ScaleDialog(current: Float, onPick: (Float) -> Unit, onDismiss: () -> Unit) {
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("App scale") },
+        title = { Text(localized(alochat.app.R.string.app_scale)) },
         text = {
             Column {
                 SCALES.forEach { v ->
@@ -1152,7 +1152,7 @@ private fun ScaleDialog(current: Float, onPick: (Float) -> Unit, onDismiss: () -
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.done)) } },
     )
 }
 
@@ -1177,19 +1177,19 @@ private fun TwoStepDialog(changing: Boolean, onDismiss: () -> Unit, onConfirm: (
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 OutlinedTextField(
-                    pin, { v -> pin = v.filter(Char::isDigit).take(6) }, label = { Text("PIN") }, singleLine = true,
+                    pin, { v -> pin = v.filter(Char::isDigit).take(6) }, label = { Text(localized(alochat.app.R.string.pin)) }, singleLine = true,
                     visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(), keyboardOptions = digits,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
-                    pin2, { v -> pin2 = v.filter(Char::isDigit).take(6) }, label = { Text("Repeat PIN") }, singleLine = true,
+                    pin2, { v -> pin2 = v.filter(Char::isDigit).take(6) }, label = { Text(localized(alochat.app.R.string.repeat_pin)) }, singleLine = true,
                     visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(), keyboardOptions = digits,
                     isError = pin2.length == 6 && pin2 != pin,
-                    supportingText = { if (pin2.length == 6 && pin2 != pin) Text("PINs don't match") },
+                    supportingText = { if (pin2.length == 6 && pin2 != pin) Text(localized(alochat.app.R.string.pins_don_t_match)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
-                    password, { if (it.length <= 64) password = it }, label = { Text("Password") }, singleLine = true,
+                    password, { if (it.length <= 64) password = it }, label = { Text(localized(alochat.app.R.string.password)) }, singleLine = true,
                     visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Password),
                     modifier = Modifier.fillMaxWidth(),
@@ -1201,7 +1201,7 @@ private fun TwoStepDialog(changing: Boolean, onDismiss: () -> Unit, onConfirm: (
                 Text(if (changing) "Save" else "Turn on")
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }
 
@@ -1255,11 +1255,11 @@ private fun FontPreviewDialog(p: FontPreview, onApply: () -> Unit, onDismiss: ()
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = RoundedCornerShape(16.dp)) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Aa Яя", fontFamily = f, style = MaterialTheme.typography.displaySmall)
-                        Text("ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz", fontFamily = f, style = MaterialTheme.typography.bodyLarge)
-                        Text("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ\nабвгдеёжзийклмнопрстуфхцчшщъыьэюя", fontFamily = f, style = MaterialTheme.typography.bodyLarge)
-                        Text("0123456789 !?@#%&*()+-=.,:;«»\"'", fontFamily = f, style = MaterialTheme.typography.bodyMedium)
-                        Text("The quick brown fox jumps over the lazy dog.", fontFamily = f, style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                        Text(localized(alochat.app.R.string.aa), fontFamily = f, style = MaterialTheme.typography.displaySmall)
+                        Text(localized(alochat.app.R.string.abcdefghijklmnopqrstuvwxyz_nabcdefghijklmnopqrstuvwxyz), fontFamily = f, style = MaterialTheme.typography.bodyLarge)
+                        Text(localized(alochat.app.R.string.n), fontFamily = f, style = MaterialTheme.typography.bodyLarge)
+                        Text(localized(alochat.app.R.string.text_0123456789), fontFamily = f, style = MaterialTheme.typography.bodyMedium)
+                        Text(localized(alochat.app.R.string.the_quick_brown_fox_jumps_over_the_lazy_dog), fontFamily = f, style = MaterialTheme.typography.bodyMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
                         Text("Съешь же ещё этих мягких французских булок, да выпей чаю.", fontFamily = f, style = MaterialTheme.typography.bodyMedium)
                     }
                 }
@@ -1270,7 +1270,7 @@ private fun FontPreviewDialog(p: FontPreview, onApply: () -> Unit, onDismiss: ()
                 )
             }
         },
-        confirmButton = { Button(onClick = onApply, shapes = ButtonDefaults.shapes()) { Text("Apply") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { Button(onClick = onApply, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.apply)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }

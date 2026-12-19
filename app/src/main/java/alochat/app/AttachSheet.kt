@@ -115,12 +115,12 @@ fun AttachSheet(att: AttachmentState, onPoll: (() -> Unit)?, onDismiss: () -> Un
                     !granted -> Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(Icons.Rounded.PhotoLibrary, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(12.dp))
-                        Text("Show your photos and videos here", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(localized(alochat.app.R.string.show_your_photos_and_videos_here), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(12.dp))
-                        Button(onClick = { perm.launch(galleryPermissions()) }, shapes = ButtonDefaults.shapes()) { Text("Allow access") }
+                        Button(onClick = { perm.launch(galleryPermissions()) }, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.allow_access)) }
                     }
                     list == null -> {}
-                    list.isEmpty() -> Text("No photos yet", Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    list.isEmpty() -> Text(localized(alochat.app.R.string.no_photos_yet), Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else -> LazyVerticalGrid(
                         GridCells.Fixed(3),
                         Modifier.fillMaxSize().padding(horizontal = 8.dp),

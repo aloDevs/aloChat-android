@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 
 
 fun Context.copyText(text: String, toast: String = "Copied") {
-    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("aloChat", text))
+    getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(localized(alochat.app.R.string.alochat), text))
     if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, toast, Toast.LENGTH_SHORT).show()
 }
 
@@ -90,7 +90,7 @@ fun ConfirmDialog(
                 else ButtonDefaults.textButtonColors(),
             ) { Text(confirm) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -131,16 +131,16 @@ fun TextInputDialog(
                 shapes = ButtonDefaults.shapes(),
             ) { Text(confirm) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
 @Composable
 fun ReportDialog(onReport: (String) -> Unit, onDismiss: () -> Unit) =
     TextInputDialog(
-        title = "Report",
-        label = "Reason",
-        confirm = "Report",
+        title = stringResource(R.string.report),
+        label = stringResource(R.string.reason),
+        confirm = stringResource(R.string.report),
         maxLength = 500,
         allowEmpty = true,
         onConfirm = onReport,

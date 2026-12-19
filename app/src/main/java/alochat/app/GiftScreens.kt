@@ -121,15 +121,15 @@ fun WalletScreen(nav: Nav) {
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
                 ) {
                     Column(Modifier.padding(24.dp)) {
-                        Text("Balance", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Text(localized(alochat.app.R.string.balance), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer)
                         Text(sparks(w.balance), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer)
-                        Text("Sparks", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f))
+                        Text(localized(alochat.app.R.string.sparks), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f))
                         Spacer(Modifier.height(12.dp))
                         Button(onClick = { sending = true }, enabled = w.balance > 0, shapes = ButtonDefaults.shapes()) {
                             Icon(Icons.Rounded.Send, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text("Send")
+                            Text(localized(alochat.app.R.string.send))
                         }
                     }
                 }
@@ -138,8 +138,8 @@ fun WalletScreen(nav: Nav) {
                 Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(
                         code, { if (it.length <= 24) code = it.uppercase() },
-                        label = { Text("Activation code") },
-                        placeholder = { Text("XXXX-XXXX-XXXX-XXXX") },
+                        label = { Text(localized(alochat.app.R.string.activation_code)) },
+                        placeholder = { Text(localized(alochat.app.R.string.xxxx_xxxx_xxxx_xxxx)) },
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
@@ -159,14 +159,14 @@ fun WalletScreen(nav: Nav) {
                         },
                         enabled = code.count { it.isLetterOrDigit() } >= 16 && !busy,
                         shapes = ButtonDefaults.shapes(),
-                    ) { Text("Redeem") }
+                    ) { Text(localized(alochat.app.R.string.redeem)) }
                 }
             }
             item {
-                Text("History", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, top = 24.dp, bottom = 4.dp))
+                Text(localized(alochat.app.R.string.history), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 16.dp, top = 24.dp, bottom = 4.dp))
             }
             if (w.history.isEmpty()) item {
-                Text("No transactions yet", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+                Text(localized(alochat.app.R.string.no_transactions_yet), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
             }
             items(w.history, key = { it.id }) { t ->
                 ListItem(
@@ -224,7 +224,7 @@ fun GiftShopSheet(to: Profile, onDismiss: () -> Unit) {
             val list = catalog
             when {
                 list == null -> Box(Modifier.fillMaxWidth().padding(32.dp), Alignment.Center) { LoadingIndicator() }
-                list.isEmpty() -> Text("No gifts yet", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 32.dp))
+                list.isEmpty() -> Text(localized(alochat.app.R.string.no_gifts_yet), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 32.dp))
                 else -> list.chunked(3).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 8.dp)) {
                         row.forEach { t ->
@@ -256,7 +256,7 @@ fun GiftShopSheet(to: Profile, onDismiss: () -> Unit) {
             if (p != null) {
                 OutlinedTextField(
                     message, { if (it.length <= 200) message = it },
-                    label = { Text("Message") },
+                    label = { Text(localized(alochat.app.R.string.message)) },
                     maxLines = 3,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
@@ -338,7 +338,7 @@ fun GiftDetailSheet(initial: Gift, nav: Nav, onChanged: () -> Unit, onDismiss: (
             AnimatedContent(
                 gift.upgraded,
                 transitionSpec = { (scaleIn(spring(dampingRatio = 0.45f, stiffness = 200f), initialScale = 0.4f) + fadeIn()) togetherWith fadeOut() },
-                label = "upgrade",
+                label = localized(alochat.app.R.string.upgrade),
             ) { upgraded -> GiftView(gift.copy(upgraded = upgraded), Modifier.fillMaxWidth(0.7f)) }
             Spacer(Modifier.height(16.dp))
             Text(gift.type.name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -365,13 +365,13 @@ fun GiftDetailSheet(initial: Gift, nav: Nav, onChanged: () -> Unit, onDismiss: (
                 Spacer(Modifier.height(16.dp))
                 ListItem(
                     leadingContent = { Avatar(s.avatar, 40.dp) },
-                    headlineContent = { Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Text("From "); alochat.core.ui.UserName(s, style = MaterialTheme.typography.bodyLarge) } },
+                    headlineContent = { Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Text(localized(alochat.app.R.string.from)); alochat.core.ui.UserName(s, style = MaterialTheme.typography.bodyLarge) } },
                     supportingContent = if (gift.message.isNotBlank()) ({ Text(alochat.core.ui.linkify(gift.message)) }) else null,
                     modifier = Modifier.clickable { onDismiss(); nav.profile(s.id) },
                 )
             }
             if (gift.history.size > 1) {
-                Text("History", style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+                Text(localized(alochat.app.R.string.history), style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
                 gift.history.forEach { h ->
                     Text(
                         when (h.kind) {
@@ -404,7 +404,7 @@ fun GiftDetailSheet(initial: Gift, nav: Nav, onChanged: () -> Unit, onDismiss: (
                 ) {
                     Icon(Icons.Rounded.Send, null)
                     Spacer(Modifier.width(8.dp))
-                    Text("Transfer")
+                    Text(localized(alochat.app.R.string.transfer))
                 }
                 // up to 3 gifts can sit at the top of the profile
                 OutlinedButton(
@@ -458,7 +458,7 @@ fun GiftDetailSheet(initial: Gift, nav: Nav, onChanged: () -> Unit, onDismiss: (
                     app.api.delete<Ok>("/gifts/${gift.id}")
                     onChanged()
                     onDismiss()
-                    snack.showSnackbar("Gift deleted")
+                    snack.showSnackbar(localized(alochat.app.R.string.gift_deleted))
                 }
             },
             onDismiss = { deleting = false },
@@ -507,9 +507,9 @@ fun GiftDetailSheet(initial: Gift, nav: Nav, onChanged: () -> Unit, onDismiss: (
                     },
                     enabled = target != null,
                     shapes = ButtonDefaults.shapes(),
-                ) { Text("Transfer") }
+                ) { Text(localized(alochat.app.R.string.transfer)) }
             },
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { transferring = false }) { Text("Cancel") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { transferring = false }) { Text(localized(alochat.app.R.string.cancel)) } },
         )
     }
 }

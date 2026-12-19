@@ -221,7 +221,7 @@ fun RoomInfoScreen(cid: Long, nav: Nav) {
                                 "ID ${i.id}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { ctx.copyText("${i.id}", "ID copied") }.padding(horizontal = 6.dp, vertical = 2.dp),
                             )
-                            if (i.blocked) Text("Blocked by aloChat", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelLarge)
+                            if (i.blocked) Text(localized(alochat.app.R.string.blocked_by_alochat), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelLarge)
                         }
                     }
                     item {
@@ -245,12 +245,12 @@ fun RoomInfoScreen(cid: Long, nav: Nav) {
                     item {
                         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
                             if (i.handle != null) {
-                                Text("Link", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(localized(alochat.app.R.string.link), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Text("@${i.handle}", color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { ctx.copyText(Config.chatLink(i.handle!!), "Link copied") })
                                 Spacer(Modifier.height(8.dp))
                             }
                             if (i.about.isNotBlank()) {
-                                Text("About", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(localized(alochat.app.R.string.about), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Text(linkify(i.about))
                             }
                             i.linked?.let { l ->
@@ -285,9 +285,9 @@ fun RoomInfoScreen(cid: Long, nav: Nav) {
                     }
                     if (!i.channel) item {
                         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text("Members", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                            Text(localized(alochat.app.R.string.members), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                             if (me.can(ChatRights.INVITE_USERS) || (!i.channel && me.member)) TextButton(onClick = { sheet = "add" }) {
-                                Icon(Icons.Rounded.PersonAdd, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Add")
+                                Icon(Icons.Rounded.PersonAdd, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(localized(alochat.app.R.string.add))
                             }
                         }
                     }
@@ -332,7 +332,7 @@ fun RoomInfoScreen(cid: Long, nav: Nav) {
         scope.act(snack) { app.api.delete<Ok>("/chats/$cid"); nav.backToHome() }
     }, onDismiss = { confirmDelete = false })
     if (reporting) ReportDialog(onReport = { r ->
-        scope.act(snack) { app.api.post<Ok>("/reports", json("target_type" to "chat", "target_id" to cid, "reason" to r)); snack.showSnackbar("Reported") }
+        scope.act(snack) { app.api.post<Ok>("/reports", json("target_type" to "chat", "target_id" to cid, "reason" to r)); snack.showSnackbar(localized(alochat.app.R.string.reported)) }
     }, onDismiss = { reporting = false })
 }
 
@@ -424,7 +424,7 @@ private fun MuteDialog(name: String, onDismiss: () -> Unit, onMute: (Int) -> Uni
             Column {
                 OutlinedTextField(
                     amount, { v -> amount = v.filter(Char::isDigit).take(4) },
-                    label = { Text(units[unit].first) }, placeholder = { Text("Forever") }, singleLine = true,
+                    label = { Text(units[unit].first) }, placeholder = { Text(localized(alochat.app.R.string.forever)) }, singleLine = true,
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -438,9 +438,9 @@ private fun MuteDialog(name: String, onDismiss: () -> Unit, onMute: (Int) -> Uni
             }
         },
         confirmButton = {
-            Button(onClick = { minutes?.let(onMute) }, enabled = minutes != null && minutes != 0, shapes = ButtonDefaults.shapes()) { Text("Mute") }
+            Button(onClick = { minutes?.let(onMute) }, enabled = minutes != null && minutes != 0, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.mute)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }
 
@@ -454,12 +454,12 @@ private fun TransferDialog(info: ChatInfo, mm: ChatMemberInfo, onDismiss: () -> 
     var busy by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Transfer ownership") },
+        title = { Text(localized(alochat.app.R.string.transfer_ownership)) },
         text = {
             Column {
                 Text("${mm.user.name()} will become the owner of ${info.title}. You'll stay an admin, but only the new owner can delete it or give it back.")
                 OutlinedTextField(
-                    password, { password = it }, label = { Text("Your password") }, singleLine = true,
+                    password, { password = it }, label = { Text(localized(alochat.app.R.string.your_password)) }, singleLine = true,
                     visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Password),
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
@@ -476,9 +476,9 @@ private fun TransferDialog(info: ChatInfo, mm: ChatMemberInfo, onDismiss: () -> 
                         onDone()
                     } finally { busy = false }
                 }
-            }, enabled = password.isNotEmpty() && !busy, shapes = ButtonDefaults.shapes()) { Text("Transfer") }
+            }, enabled = password.isNotEmpty() && !busy, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.transfer)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }
 
@@ -509,9 +509,9 @@ private fun RightsDialog(info: ChatInfo, mm: ChatMemberInfo, onDismiss: () -> Un
             Button(onClick = {
                 onDismiss()
                 scope.act(snack) { app.api.put<ChatMemberInfo>("/chats/${info.id}/admins/${mm.user.id}", json("rights" to rights)); onDone() }
-            }, shapes = ButtonDefaults.shapes()) { Text("Save") }
+            }, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }
 
@@ -532,24 +532,24 @@ private fun EditChatDialog(info: ChatInfo, onDismiss: () -> Unit, onSaved: () ->
         title = { Text("Edit ${if (info.channel) "channel" else "group"}") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(title, { if (it.length <= 64) title = it }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(about, { if (it.length <= 255) about = it }, label = { Text("Description") }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(title, { if (it.length <= 64) title = it }, label = { Text(localized(alochat.app.R.string.name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(about, { if (it.length <= 255) about = it }, label = { Text(localized(alochat.app.R.string.description)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Public")
-                        Text("Anyone can find and join it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(localized(alochat.app.R.string.public_visibility))
+                        Text(localized(alochat.app.R.string.anyone_can_find_and_join_it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(public, { public = it })
                 }
                 if (public) OutlinedTextField(
                     handle, { if (it.length <= 32) handle = it.trim().lowercase() },
-                    label = { Text("Link") }, prefix = { Text("xd.techaloxd.fun/c/") }, singleLine = true,
+                    label = { Text(localized(alochat.app.R.string.link)) }, prefix = { Text(localized(alochat.app.R.string.xd_techaloxd_fun_c)) }, singleLine = true,
                     isError = handle.isNotEmpty() && !handleOk,
-                    supportingText = { Text("4–32 characters: a-z, 0-9, dot and underscore") },
+                    supportingText = { Text(localized(alochat.app.R.string.text_4_32_characters_a_z_0_9_dot_and_underscore)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (!info.channel) {
-                    Text("Slow mode", style = MaterialTheme.typography.labelLarge)
+                    Text(localized(alochat.app.R.string.slow_mode), style = MaterialTheme.typography.labelLarge)
                     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf(0 to "Off", 10 to "10s", 30 to "30s", 60 to "1m", 300 to "5m", 900 to "15m", 3600 to "1h").forEach { (s, l) ->
                             FilterChip(slow == s, { slow = s }, label = { Text(l) })
@@ -557,8 +557,8 @@ private fun EditChatDialog(info: ChatInfo, onDismiss: () -> Unit, onSaved: () ->
                     }
                 } else Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Sign messages")
-                        Text("Show the admin's name under posts", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(localized(alochat.app.R.string.sign_messages))
+                        Text(localized(alochat.app.R.string.show_the_admin_s_name_under_posts), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(signatures, { signatures = it })
                 }
@@ -573,9 +573,9 @@ private fun EditChatDialog(info: ChatInfo, onDismiss: () -> Unit, onSaved: () ->
                     ))
                     onDismiss(); onSaved()
                 }
-            }, enabled = title.isNotBlank() && handleOk, shapes = ButtonDefaults.shapes()) { Text("Save") }
+            }, enabled = title.isNotBlank() && handleOk, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }
 
@@ -591,11 +591,11 @@ private fun InvitesSheet(cid: Long, onDismiss: () -> Unit) {
     LaunchedEffect(Unit) { load() }
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.padding(horizontal = 16.dp).navigationBarsPadding()) {
-            Text("Invite links", style = MaterialTheme.typography.titleLarge)
+            Text(localized(alochat.app.R.string.invite_links), style = MaterialTheme.typography.titleLarge)
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 8.dp)) {
                 Column(Modifier.weight(1f)) {
-                    Text("Request admin approval")
-                    Text("New members wait until an admin accepts them", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(localized(alochat.app.R.string.request_admin_approval))
+                    Text(localized(alochat.app.R.string.new_members_wait_until_an_admin_accepts_them), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(approval, { approval = it })
             }
@@ -605,7 +605,7 @@ private fun InvitesSheet(cid: Long, onDismiss: () -> Unit) {
                     ctx.copyText(Config.inviteLink(i.code), "Link copied")
                     load()
                 }
-            }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text("Create link") }
+            }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.create_link)) }
             LazyColumn(Modifier.heightIn(max = 400.dp).padding(top = 8.dp)) {
                 items(list, key = { it.code }) { i ->
                     ListItem(
@@ -644,8 +644,8 @@ private fun RequestsSheet(cid: Long, onChanged: () -> Unit, onDismiss: () -> Uni
     suspend fun load() { runCatching { app.api.get<List<ChatUserEntry>>("/chats/$cid/requests") }.onSuccess { list.clear(); list.addAll(it) }; loaded = true }
     LaunchedEffect(Unit) { load() }
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Text("Join requests", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
-        if (loaded && list.isEmpty()) Text("No requests", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+        Text(localized(alochat.app.R.string.join_requests), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
+        if (loaded && list.isEmpty()) Text(localized(alochat.app.R.string.no_requests), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
         LazyColumn(Modifier.heightIn(max = 480.dp)) {
             items(list, key = { it.user.id }) { r ->
                 ListItem(
@@ -654,8 +654,8 @@ private fun RequestsSheet(cid: Long, onChanged: () -> Unit, onDismiss: () -> Uni
                     supportingContent = { Text("@${r.user.handle} · ${relativeTime(r.createdAt)}") },
                     trailingContent = {
                         Row {
-                            TextButton(onClick = { scope.act(snack) { app.api.post<Ok>("/chats/$cid/requests/${r.user.id}/decline"); load(); onChanged() } }) { Text("Decline") }
-                            FilledTonalButton(onClick = { scope.act(snack) { app.api.post<Ok>("/chats/$cid/requests/${r.user.id}/approve"); load(); onChanged() } }, shapes = ButtonDefaults.shapes()) { Text("Add") }
+                            TextButton(onClick = { scope.act(snack) { app.api.post<Ok>("/chats/$cid/requests/${r.user.id}/decline"); load(); onChanged() } }) { Text(localized(alochat.app.R.string.decline)) }
+                            FilledTonalButton(onClick = { scope.act(snack) { app.api.post<Ok>("/chats/$cid/requests/${r.user.id}/approve"); load(); onChanged() } }, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.add)) }
                         }
                     },
                 )
@@ -675,15 +675,15 @@ private fun BansSheet(cid: Long, onDismiss: () -> Unit) {
     suspend fun load() { runCatching { app.api.get<List<ChatUserEntry>>("/chats/$cid/bans") }.onSuccess { list.clear(); list.addAll(it) }; loaded = true }
     LaunchedEffect(Unit) { load() }
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Text("Removed users", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
-        if (loaded && list.isEmpty()) Text("Nobody is banned", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+        Text(localized(alochat.app.R.string.removed_users), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
+        if (loaded && list.isEmpty()) Text(localized(alochat.app.R.string.nobody_is_banned), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
         LazyColumn(Modifier.heightIn(max = 480.dp)) {
             items(list, key = { it.user.id }) { r ->
                 ListItem(
                     leadingContent = { Avatar(r.user.avatar, 40.dp) },
                     headlineContent = { UserName(r.user) },
                     supportingContent = { Text("@${r.user.handle}") },
-                    trailingContent = { TextButton(onClick = { scope.act(snack) { app.api.delete<Ok>("/chats/$cid/bans/${r.user.id}"); load() } }) { Text("Unban") } },
+                    trailingContent = { TextButton(onClick = { scope.act(snack) { app.api.delete<Ok>("/chats/$cid/bans/${r.user.id}"); load() } }) { Text(localized(alochat.app.R.string.unban)) } },
                 )
             }
         }
@@ -700,7 +700,7 @@ private fun AddMembersSheet(cid: Long, onAdded: () -> Unit, onDismiss: () -> Uni
     var busy by remember { mutableStateOf(false) }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.padding(horizontal = 16.dp).navigationBarsPadding()) {
-            Text("Add members", style = MaterialTheme.typography.titleLarge)
+            Text(localized(alochat.app.R.string.add_members), style = MaterialTheme.typography.titleLarge)
             PickedPeople(picked)
             UserPicker(null, { u -> if (u != null && picked.none { it.id == u.id }) picked.add(u) }, Modifier.padding(vertical = 8.dp))
             Button(onClick = {
@@ -748,18 +748,18 @@ private fun DiscussionSheet(info: ChatInfo, onChanged: () -> Unit, onDismiss: ()
     }
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.padding(horizontal = 16.dp).navigationBarsPadding()) {
-            Text("Discussion group", style = MaterialTheme.typography.titleLarge)
-            Text("Posts get a comment thread in this group.", color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
+            Text(localized(alochat.app.R.string.discussion_group), style = MaterialTheme.typography.titleLarge)
+            Text(localized(alochat.app.R.string.posts_get_a_comment_thread_in_this_group), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
             FilledTonalButton(onClick = {
                 scope.act(snack) {
                     val g: ChatInfo = app.api.post("/chats", json("kind" to "group", "title" to "${info.title} Chat".take(64)))
                     app.api.put<ChatInfo>("/chats/${info.id}/discussion", json("group_id" to g.id))
                     onChanged(); onDismiss()
                 }
-            }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text("Create a new group") }
+            }, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.create_a_new_group)) }
             if (info.linked != null) TextButton(onClick = {
                 scope.act(snack) { app.api.put<ChatInfo>("/chats/${info.id}/discussion", json("group_id" to null)); onChanged(); onDismiss() }
-            }, modifier = Modifier.fillMaxWidth()) { Text("Turn off comments", color = MaterialTheme.colorScheme.error) }
+            }, modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.turn_off_comments), color = MaterialTheme.colorScheme.error) }
             val list = groups
             if (list == null) Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) { LoadingIndicator() }
             else LazyColumn(Modifier.heightIn(max = 400.dp)) {
@@ -823,7 +823,7 @@ fun NewChatScreen(kind: String, nav: Nav) {
                 enabled = ok && !busy,
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp).height(52.dp),
-            ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text("Create") }
+            ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text(localized(alochat.app.R.string.create)) }
         },
     ) { pad ->
         Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -839,8 +839,8 @@ fun NewChatScreen(kind: String, nav: Nav) {
                 }
             }
             OutlinedTextField(title, { if (it.length <= 64) title = it }, label = { Text(if (channel) "Channel name" else "Group name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(about, { if (it.length <= 255) about = it }, label = { Text("Description") }, minLines = 2, modifier = Modifier.fillMaxWidth())
-            alochat.core.ui.SegmentedGroup(title = "Who can join", horizontal = 0.dp) {
+            OutlinedTextField(about, { if (it.length <= 255) about = it }, label = { Text(localized(alochat.app.R.string.description)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
+            alochat.core.ui.SegmentedGroup(title = localized(alochat.app.R.string.who_can_join), horizontal = 0.dp) {
                 listOf(
                     Triple(false, "Private", "People join with an invite link"),
                     Triple(true, "Public", "Anyone can find it in search and join"),
@@ -855,9 +855,9 @@ fun NewChatScreen(kind: String, nav: Nav) {
             }
             if (public) OutlinedTextField(
                 handle, { if (it.length <= 32) handle = it.trim().lowercase() },
-                label = { Text("Link") }, prefix = { Text("xd.techaloxd.fun/c/") }, singleLine = true,
+                label = { Text(localized(alochat.app.R.string.link)) }, prefix = { Text(localized(alochat.app.R.string.xd_techaloxd_fun_c)) }, singleLine = true,
                 isError = handle.isNotEmpty() && !HANDLE_RE.matches(handle),
-                supportingText = { Text("4–32 characters: a-z, 0-9, dot and underscore") },
+                supportingText = { Text(localized(alochat.app.R.string.text_4_32_characters_a_z_0_9_dot_and_underscore)) },
                 modifier = Modifier.fillMaxWidth(),
             )
             Text(if (channel) "Add subscribers" else "Add members", style = MaterialTheme.typography.titleSmall)
@@ -901,7 +901,7 @@ fun JoinScreen(code: String, nav: Nav) {
                     onClick = {
                         scope.act(snack) {
                             val r: InviteJoin = app.api.post("/invites/$code/join")
-                            if (r.joined) nav.replaceWithRoom(i.id) else { requested = true; snack.showSnackbar("Request sent") }
+                            if (r.joined) nav.replaceWithRoom(i.id) else { requested = true; snack.showSnackbar(localized(alochat.app.R.string.request_sent)) }
                         }
                     },
                     enabled = !requested,
@@ -935,7 +935,7 @@ private fun MembersSheet(
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("$title · ${list.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             if (onAdd != null) TextButton(onClick = onAdd) {
-                Icon(Icons.Rounded.PersonAdd, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Add")
+                Icon(Icons.Rounded.PersonAdd, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(localized(alochat.app.R.string.add))
             }
         }
         LazyColumn(Modifier.heightIn(max = 560.dp), contentPadding = PaddingValues(bottom = 24.dp)) {

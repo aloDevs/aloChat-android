@@ -296,10 +296,10 @@ fun CameraScreen(nav: Nav, photoMode: Boolean = false, story: Boolean = false, o
             if (flash) Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.6f)))
         } else {
             Column(Modifier.align(Alignment.Center).padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Camera and microphone access is needed", color = Color.White)
+                Text(localized(alochat.app.R.string.camera_and_microphone_access_is_needed), color = Color.White)
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = { perms.launch(arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)) }, shapes = ButtonDefaults.shapes()) {
-                    Text("Allow")
+                    Text(localized(alochat.app.R.string.allow))
                 }
             }
         }
@@ -332,7 +332,7 @@ fun CameraScreen(nav: Nav, photoMode: Boolean = false, story: Boolean = false, o
                     modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 12.dp).size(44.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Text("%.1fx".format(zoomLabel).replace(".0x", "x"), color = Color.White, style = MaterialTheme.typography.labelLarge)
+                        Text(localized(alochat.app.R.string.text_1fx).format(zoomLabel).replace(".0x", "x"), color = Color.White, style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }
@@ -512,7 +512,7 @@ fun PhotoClipScreen(nav: Nav) {
                     enabled = photos.isNotEmpty() && !busy,
                     shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.fillMaxWidth().height(52.dp),
-                ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text("Post") }
+                ) { if (busy) LoadingIndicator(Modifier.size(24.dp)) else Text(localized(alochat.app.R.string.post)) }
             }
         },
     ) { pad ->
@@ -538,7 +538,7 @@ fun PhotoClipScreen(nav: Nav) {
             FormatBar(captionField, { captionField = it })
             OutlinedTextField(
                 captionField, { if (it.text.length <= alochat.core.Limits.CAPTION) captionField = it },
-                label = { Text("Description") },
+                label = { Text(localized(alochat.app.R.string.description)) },
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
             )

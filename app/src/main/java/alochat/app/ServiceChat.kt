@@ -68,7 +68,7 @@ fun ServiceAvatar(size: Dp) {
 @Composable
 private fun ServiceTitle(style: androidx.compose.ui.text.TextStyle) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("aloChat", style = style, fontWeight = FontWeight.SemiBold)
+        Text(localized(alochat.app.R.string.alochat), style = style, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.width(4.dp))
         Icon(Icons.Rounded.Verified, "Official", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
     }
@@ -130,7 +130,7 @@ fun ServiceChatScreen(nav: Nav) {
                     Spacer(Modifier.width(12.dp))
                     Column {
                         ServiceTitle(MaterialTheme.typography.titleMedium)
-                        Text("Official notifications", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(localized(alochat.app.R.string.official_notifications), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             },

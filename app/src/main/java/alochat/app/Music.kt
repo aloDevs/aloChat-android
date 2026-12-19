@@ -300,10 +300,10 @@ fun MusicScreen(nav: Nav) {
                 item {
                     Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { app.music.play(open.sounds, 0) }, enabled = open.sounds.isNotEmpty(), shapes = ButtonDefaults.shapes()) {
-                            Icon(Icons.Rounded.PlayArrow, null); Spacer(Modifier.width(6.dp)); Text("Play")
+                            Icon(Icons.Rounded.PlayArrow, null); Spacer(Modifier.width(6.dp)); Text(localized(alochat.app.R.string.play))
                         }
                         FilledTonalButton(onClick = { app.music.play(open.sounds, (open.sounds.indices).random(), shuffle = true) }, enabled = open.sounds.isNotEmpty(), shapes = ButtonDefaults.shapes()) {
-                            Icon(Icons.Rounded.Shuffle, null); Spacer(Modifier.width(6.dp)); Text("Shuffle")
+                            Icon(Icons.Rounded.Shuffle, null); Spacer(Modifier.width(6.dp)); Text(localized(alochat.app.R.string.shuffle))
                         }
                         Spacer(Modifier.weight(1f))
                         IconButton(onClick = {
@@ -332,13 +332,13 @@ fun MusicScreen(nav: Nav) {
             Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
                 BackTopBar("Music", nav::back)
                 PrimaryTabRow(tab) {
-                    Tab(tab == 0, { tab = 0 }, text = { Text("Library") })
-                    Tab(tab == 1, { tab = 1 }, text = { Text("Playlists") })
+                    Tab(tab == 0, { tab = 0 }, text = { Text(localized(alochat.app.R.string.library)) })
+                    Tab(tab == 1, { tab = 1 }, text = { Text(localized(alochat.app.R.string.playlists)) })
                 }
             }
         },
         floatingActionButton = {
-            if (tab == 1) ExtendedFloatingActionButton(onClick = { creating = true }, icon = { Icon(Icons.Rounded.Add, null) }, text = { Text("New playlist") })
+            if (tab == 1) ExtendedFloatingActionButton(onClick = { creating = true }, icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(localized(alochat.app.R.string.new_playlist)) })
         },
     ) { pad ->
         if (tab == 0) {
@@ -346,7 +346,7 @@ fun MusicScreen(nav: Nav) {
                 item {
                     TextField(
                         q, { q = it },
-                        placeholder = { Text("Search music") },
+                        placeholder = { Text(localized(alochat.app.R.string.search_music)) },
                         leadingIcon = { Icon(Icons.Rounded.Search, null) },
                         singleLine = true,
                         shape = RoundedCornerShape(28.dp),
@@ -377,14 +377,14 @@ fun MusicScreen(nav: Nav) {
         }
     }
     if (creating) {
-        TextInputDialog("New playlist", label = "Name", maxLength = 60, singleLine = true, confirm = "Create", onConfirm = { name ->
+        TextInputDialog(localized(alochat.app.R.string.new_playlist), label = localized(alochat.app.R.string.name), maxLength = 60, singleLine = true, confirm = localized(alochat.app.R.string.create), onConfirm = { name ->
             scope.act(snack) { app.api.post<Playlist>("/me/playlists", json("name" to name)); loadPlaylists() }
         }, onDismiss = { creating = false })
     }
     addTo?.let { s ->
         AlertDialog(
             onDismissRequest = { addTo = null },
-            title = { Text("Add to playlist") },
+            title = { Text(localized(alochat.app.R.string.add_to_playlist)) },
             text = {
                 LazyColumn(Modifier.heightIn(max = 360.dp)) {
                     itemsIndexed(playlists, key = { _, p -> p.id }) { _, p ->
@@ -400,8 +400,8 @@ fun MusicScreen(nav: Nav) {
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { addTo = null; creating = true }) { Text("New playlist") } },
-            dismissButton = { TextButton(onClick = { addTo = null }) { Text("Close") } },
+            confirmButton = { TextButton(onClick = { addTo = null; creating = true }) { Text(localized(alochat.app.R.string.new_playlist)) } },
+            dismissButton = { TextButton(onClick = { addTo = null }) { Text(localized(alochat.app.R.string.close)) } },
         )
     }
 }
@@ -527,7 +527,7 @@ fun SoundPicker(initial: Pair<Sound, Long>?, onPick: (Sound, Long) -> Unit, onCl
     }
     ModalBottomSheet(onDismissRequest = { preview.stop(); onDismiss() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().heightIn(max = 600.dp)) {
-            Text("Add sound", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            Text(localized(alochat.app.R.string.add_sound), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             val c = chosen
             if (c != null) {
                 Column(Modifier.padding(horizontal = 24.dp)) {
@@ -540,14 +540,14 @@ fun SoundPicker(initial: Pair<Sound, Long>?, onPick: (Sound, Long) -> Unit, onCl
                         valueRange = 0f..(c.durationMs - 1000).coerceAtLeast(1).toFloat(),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { preview.stop(); onPick(c, offset.toLong()); onDismiss() }, shapes = ButtonDefaults.shapes()) { Text("Use sound") }
-                        if (initial != null) TextButton(onClick = { preview.stop(); onClear(); onDismiss() }) { Text("Remove sound") }
+                        Button(onClick = { preview.stop(); onPick(c, offset.toLong()); onDismiss() }, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.use_sound)) }
+                        if (initial != null) TextButton(onClick = { preview.stop(); onClear(); onDismiss() }) { Text(localized(alochat.app.R.string.remove_sound)) }
                     }
                 }
             }
             TextField(
                 q, { q = it },
-                placeholder = { Text("Search music") },
+                placeholder = { Text(localized(alochat.app.R.string.search_music)) },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 singleLine = true,
                 shape = RoundedCornerShape(28.dp),

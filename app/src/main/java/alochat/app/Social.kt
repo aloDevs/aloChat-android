@@ -160,7 +160,7 @@ fun StoryRing(user: UserBrief, size: Dp, unseen: Boolean, add: Boolean = false, 
             }
         }
         Spacer(Modifier.height(4.dp))
-        if (add) Text("Your story", style = MaterialTheme.typography.labelSmall, maxLines = 1)
+        if (add) Text(localized(alochat.app.R.string.your_story), style = MaterialTheme.typography.labelSmall, maxLines = 1)
         else alochat.core.ui.UserName(user, style = MaterialTheme.typography.labelSmall, small = true)
     }
 }
@@ -319,7 +319,7 @@ fun StoryViewerScreen(authorId: Long, nav: Nav) {
                     ) {
                         androidx.compose.material3.OutlinedTextField(
                             reply, { if (it.length <= 1000) reply = it },
-                            placeholder = { Text("Reply…", color = Color.White.copy(alpha = 0.7f)) },
+                            placeholder = { Text(localized(alochat.app.R.string.reply_2), color = Color.White.copy(alpha = 0.7f)) },
                             singleLine = true,
                             shape = RoundedCornerShape(28.dp),
                             colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
@@ -342,7 +342,7 @@ fun StoryViewerScreen(authorId: Long, nav: Nav) {
                                     }
                                     app.api.post<alochat.core.Message>("/dm/${conv.id}/messages", json("body" to body, "media_ids" to emptyList<String>()))
                                     reply = ""
-                                    snack.showSnackbar("Reply sent")
+                                    snack.showSnackbar(localized(alochat.app.R.string.reply_sent))
                                 }
                             }) { Icon(Icons.AutoMirrored.Rounded.Send, "Send", tint = Color.White) }
                         } else {
@@ -385,7 +385,7 @@ fun StoryViewerScreen(authorId: Long, nav: Nav) {
         ReportDialog(onReport = { r ->
             scope.act(snack) {
                 app.api.post<Ok>("/reports", json("target_type" to "story", "target_id" to story.id, "reason" to r))
-                snack.showSnackbar("Reported")
+                snack.showSnackbar(localized(alochat.app.R.string.reported))
             }
         }, onDismiss = { reporting = false; paused = false })
     }
@@ -473,8 +473,8 @@ fun TagScreen(tag: String, nav: Nav) {
         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
             BackTopBar("#$tag", nav::back, subtitle = page?.let { "${it.count} posts" })
             PrimaryTabRow(tab) {
-                Tab(tab == 0, { tab = 0 }, text = { Text("Posts") })
-                Tab(tab == 1, { tab = 1 }, text = { Text("Videos") })
+                Tab(tab == 0, { tab = 0 }, text = { Text(localized(alochat.app.R.string.posts)) })
+                Tab(tab == 1, { tab = 1 }, text = { Text(localized(alochat.app.R.string.videos)) })
             }
         }
     }) { pad ->

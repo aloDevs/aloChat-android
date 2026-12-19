@@ -149,7 +149,7 @@ fun ReorderPinsSheet(rows: List<PinnedRow>, onSave: (List<PinnedRow>) -> Unit, o
         sheetGesturesEnabled = false,
     ) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text("Pinned chats", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            Text(localized(alochat.app.R.string.pinned_chats), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState(), enabled = dragged == null)) {
                 items.forEachIndexed { i, r ->
                     key(r.key) {
@@ -209,7 +209,7 @@ fun ReorderPinsSheet(rows: List<PinnedRow>, onSave: (List<PinnedRow>) -> Unit, o
                 enabled = dragged == null,
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(52.dp),
-            ) { Text("Save") }
+            ) { Text(localized(alochat.app.R.string.save)) }
         }
     }
 }

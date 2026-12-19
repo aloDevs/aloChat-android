@@ -330,8 +330,8 @@ fun ProfileScreen(uid: Long, nav: Nav, root: Boolean) {
                         else -> {
                             item(key = "tabs") {
                                 PrimaryTabRow(selectedTabIndex = tab) {
-                                    Tab(tab == 0, { tab = 0 }, text = { Text("Posts") })
-                                    Tab(tab == 1, { tab = 1 }, text = { Text("Videos") })
+                                    Tab(tab == 0, { tab = 0 }, text = { Text(localized(alochat.app.R.string.posts)) })
+                                    Tab(tab == 1, { tab = 1 }, text = { Text(localized(alochat.app.R.string.videos)) })
                                     // the lock sits inline with the label: Tab(icon = ...) would stack it on top and make this tab taller
                                     Tab(tab == 2, { tab = 2 }, text = { LockedLabel("Likes", !showLikes) })
                                     Tab(tab == 3, { tab = 3 }, text = { LockedLabel("Gifts", !showGifts) })
@@ -392,7 +392,7 @@ fun ProfileScreen(uid: Long, nav: Nav, root: Boolean) {
         ReportDialog(onReport = { r ->
             scope.act(snack) {
                 app.api.post<Ok>("/reports", json("target_type" to "user", "target_id" to uid, "reason" to r))
-                snack.showSnackbar("Reported")
+                snack.showSnackbar(localized(alochat.app.R.string.reported))
             }
         }, onDismiss = { reporting = false })
     }
@@ -590,7 +590,7 @@ private fun ProfileHeader(p: Profile, isMe: Boolean, me: Me?, vm: ProfileVm, nav
                         Icon(Icons.Rounded.Warning, null, tint = MaterialTheme.colorScheme.onErrorContainer)
                         Spacer(Modifier.width(12.dp))
                         Column {
-                            Text("Account ban warning", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onErrorContainer)
+                            Text(localized(alochat.app.R.string.account_ban_warning), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onErrorContainer)
                             Text(
                                 "${me.strikes} of 8 strikes. One more violation may lead to a permanent ban.",
                                 style = MaterialTheme.typography.bodySmall,
@@ -605,13 +605,13 @@ private fun ProfileHeader(p: Profile, isMe: Boolean, me: Me?, vm: ProfileVm, nav
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
                     isMe -> OutlinedButton(onClick = nav::editProfile, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
-                        Text("Edit profile")
+                        Text(localized(alochat.app.R.string.edit_profile))
                     }
                     p.isFollowing -> FilledTonalButton(onClick = vm::toggleFollow, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                         Text(if (p.isFriend) "Friends" else "Unfollow")
                     }
                     p.requested -> FilledTonalButton(onClick = vm::toggleFollow, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
-                        Text("Requested")
+                        Text(localized(alochat.app.R.string.requested))
                     }
                     else -> Button(
                         // a flagged account asks first
@@ -624,17 +624,17 @@ private fun ProfileHeader(p: Profile, isMe: Boolean, me: Me?, vm: ProfileVm, nav
                 if (flaggedWarning) androidx.compose.material3.AlertDialog(
                     onDismissRequest = { flaggedWarning = false },
                     icon = { Icon(Icons.Rounded.Warning, null) },
-                    title = { Text("System notification") },
-                    text = { Text("This account has been reported for multiple violations of the Community Guidelines.") },
-                    confirmButton = { androidx.compose.material3.TextButton(onClick = { flaggedWarning = false; vm.toggleFollow() }) { Text("Follow anyway") } },
-                    dismissButton = { androidx.compose.material3.TextButton(onClick = { flaggedWarning = false }) { Text("Cancel") } },
+                    title = { Text(localized(alochat.app.R.string.system_notification)) },
+                    text = { Text(localized(alochat.app.R.string.this_account_has_been_reported_for_multiple_violations_of_the_community_guidelines)) },
+                    confirmButton = { androidx.compose.material3.TextButton(onClick = { flaggedWarning = false; vm.toggleFollow() }) { Text(localized(alochat.app.R.string.follow_anyway)) } },
+                    dismissButton = { androidx.compose.material3.TextButton(onClick = { flaggedWarning = false }) { Text(localized(alochat.app.R.string.cancel)) } },
                 )
                 if (!p.banned && (isMe || (!p.blockedByMe && !p.blockedMe))) SendGiftButton(p)
                 if (!isMe && p.canMessage) {
                     FilledTonalButton(onClick = { nav.chatWith(p.id) }, shapes = ButtonDefaults.shapes()) {
                         Icon(Icons.AutoMirrored.Rounded.Chat, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Message")
+                        Text(localized(alochat.app.R.string.message))
                     }
                 }
             }
@@ -754,7 +754,7 @@ fun EditProfileScreen(nav: Nav) {
                         }
                     },
                     enabled = !saving,
-                ) { Text("Save") }
+                ) { Text(localized(alochat.app.R.string.save)) }
             }
         },
     ) { pad ->
@@ -769,7 +769,7 @@ fun EditProfileScreen(nav: Nav) {
                         .clickable { bannerPicker.launch(imageOnly) }
                 ) {
                     if (m.banner != null) AsyncImage(m.banner, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    else Text("Add header", Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    else Text(localized(alochat.app.R.string.add_header), Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Box(Modifier.align(Alignment.BottomStart).offset(x = 12.dp, y = 44.dp)) {
                     Avatar(m.avatar, 96.dp, Modifier.border(4.dp, MaterialTheme.colorScheme.background, CircleShape), onClick = { avatarPicker.launch(imageOnly) })
@@ -779,14 +779,14 @@ fun EditProfileScreen(nav: Nav) {
                 }
             }
             Row(Modifier.fillMaxWidth().padding(top = 36.dp), horizontalArrangement = Arrangement.End) {
-                if (m.avatar != null) TextButton(onClick = { scope.act(snack) { app.store.updateMe(app.api.delete("/me/avatar")) } }) { Text("Remove photo") }
-                if (m.banner != null) TextButton(onClick = { scope.act(snack) { app.store.updateMe(app.api.delete("/me/banner")) } }) { Text("Remove header") }
+                if (m.avatar != null) TextButton(onClick = { scope.act(snack) { app.store.updateMe(app.api.delete("/me/avatar")) } }) { Text(localized(alochat.app.R.string.remove_photo)) }
+                if (m.banner != null) TextButton(onClick = { scope.act(snack) { app.store.updateMe(app.api.delete("/me/banner")) } }) { Text(localized(alochat.app.R.string.remove_header)) }
             }
             OutlinedTextField(
                 value = name,
                 onValueChange = { if (it.length <= alochat.core.Limits.NAME) name = it },
-                label = { Text("Name") },
-                placeholder = { Text("aloChat user") },
+                label = { Text(localized(alochat.app.R.string.name)) },
+                placeholder = { Text(localized(alochat.app.R.string.alochat_user)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -794,7 +794,7 @@ fun EditProfileScreen(nav: Nav) {
                 value = username,
                 onValueChange = { if (it.length <= 32) username = it.trim().lowercase() },
                 isError = username.isNotEmpty() && !USERNAME_RE.matches(username),
-                label = { Text("Username") },
+                label = { Text(localized(alochat.app.R.string.username)) },
                 placeholder = { Text("user${m.id}") },
                 prefix = { Text("@") },
                 singleLine = true,
@@ -808,7 +808,7 @@ fun EditProfileScreen(nav: Nav) {
             OutlinedTextField(
                 value = bioField,
                 onValueChange = { if (it.text.length <= alochat.core.Limits.BIO) bioField = it },
-                label = { Text("Bio") },
+                label = { Text(localized(alochat.app.R.string.bio)) },
                 placeholder = { Text(NO_BIO) },
                 minLines = 3,
                 supportingText = { Text("${bio.length}/160") },
@@ -876,8 +876,8 @@ fun ArchiveScreen(nav: Nav) {
                 IconButton(onClick = { refresh() }) { Icon(Icons.Rounded.Refresh, "Refresh") }
             })
             PrimaryTabRow(tab) {
-                Tab(tab == 0, { tab = 0 }, text = { Text("Posts") })
-                Tab(tab == 1, { tab = 1 }, text = { Text("Videos") })
+                Tab(tab == 0, { tab = 0 }, text = { Text(localized(alochat.app.R.string.posts)) })
+                Tab(tab == 1, { tab = 1 }, text = { Text(localized(alochat.app.R.string.videos)) })
             }
         }
     }) { pad ->
@@ -893,7 +893,7 @@ fun ArchiveScreen(nav: Nav) {
                     items(d.posts, key = { it.id }) { post ->
                         LivePostCard(post, nav, onDeleted = { scope.launch { load() } })
                         alochat.core.ui.TextAction("Show on profile", {
-                            scope.act(snack) { app.api.delete<Ok>("/posts/${post.id}/archive"); load(); snack.showSnackbar("Shown on profile") }
+                            scope.act(snack) { app.api.delete<Ok>("/posts/${post.id}/archive"); load(); snack.showSnackbar(localized(alochat.app.R.string.shown_on_profile)) }
                         }, Modifier.padding(start = 12.dp))
                         androidx.compose.material3.HorizontalDivider()
                     }
@@ -909,7 +909,7 @@ fun ArchiveScreen(nav: Nav) {
                             headlineContent = { Text(c.caption.ifBlank { if (c.kind == "video") "Video" else "Photos" }, maxLines = 2) },
                             trailingContent = {
                                 alochat.core.ui.TextAction("Show on profile", {
-                                    scope.act(snack) { app.api.delete<Ok>("/clips/${c.id}/archive"); load(); snack.showSnackbar("Shown on profile") }
+                                    scope.act(snack) { app.api.delete<Ok>("/clips/${c.id}/archive"); load(); snack.showSnackbar(localized(alochat.app.R.string.shown_on_profile)) }
                                 })
                             },
                             modifier = Modifier.clickable { nav.clip(c.id) },

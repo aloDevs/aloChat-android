@@ -106,7 +106,7 @@ fun ComposeScreen(nav: Nav) {
                         modifier = Modifier.padding(end = 8.dp),
                     ) {
                         if (sending) LoadingIndicator(Modifier.size(20.dp), color = MaterialTheme.colorScheme.onPrimary)
-                        else Text("Post")
+                        else Text(localized(alochat.app.R.string.post))
                     }
                 },
             )
@@ -154,7 +154,7 @@ fun ComposeScreen(nav: Nav) {
                 TextField(
                     value = field,
                     onValueChange = { field = it },
-                    placeholder = { Text("What's new?") },
+                    placeholder = { Text(localized(alochat.app.R.string.what_s_new)) },
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = Color.Transparent,
@@ -178,7 +178,7 @@ fun ComposeScreen(nav: Nav) {
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
-                    if (poll.size < 4) androidx.compose.material3.TextButton(onClick = { poll.add("") }) { Text("Add option") }
+                    if (poll.size < 4) androidx.compose.material3.TextButton(onClick = { poll.add("") }) { Text(localized(alochat.app.R.string.add_option)) }
                 }
             }
         }

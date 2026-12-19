@@ -165,7 +165,7 @@ fun LivePage(s: LiveStream, playing: Boolean, nav: Nav, preview: Boolean = false
             Icon(Icons.Rounded.LiveTv, null, tint = Color.White.copy(alpha = 0.7f), modifier = Modifier.size(48.dp))
             Spacer(Modifier.height(12.dp))
             Text(if (preview) "You're not live" else "The stream has ended", color = Color.White, style = MaterialTheme.typography.titleMedium)
-            if (preview) Text("Start streaming in OBS and it shows up here", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall)
+            if (preview) Text(localized(alochat.app.R.string.start_streaming_in_obs_and_it_shows_up_here), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall)
         } else LivePlayer(s.url, playing, Modifier.fillMaxSize())
         // who and what, over a shade so it reads on any picture
         Column(
@@ -252,7 +252,7 @@ fun LiveChat(streamerId: Long, active: Boolean, modifier: Modifier = Modifier) {
                         )
                     }
                     androidx.compose.material3.DropdownMenu(menuFor == m.id, { menuFor = null }) {
-                        androidx.compose.material3.DropdownMenuItem({ Text("Delete") }, {
+                        androidx.compose.material3.DropdownMenuItem({ Text(localized(alochat.app.R.string.delete)) }, {
                             menuFor = null
                             scope.act(snack) { app.api.delete<alochat.core.Ok>("/streams/$streamerId/chat/${m.id}"); messages.remove(m) }
                         })
@@ -266,7 +266,7 @@ fun LiveChat(streamerId: Long, active: Boolean, modifier: Modifier = Modifier) {
                 textStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(22.dp)).background(Color.Black.copy(alpha = 0.45f)).padding(horizontal = 16.dp, vertical = 11.dp),
-                decorationBox = { inner -> Box { if (text.isEmpty()) Text("Say something", color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.bodyMedium); inner() } },
+                decorationBox = { inner -> Box { if (text.isEmpty()) Text(localized(alochat.app.R.string.say_something), color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.bodyMedium); inner() } },
             )
             Spacer(Modifier.width(6.dp))
             IconButton(
@@ -310,7 +310,7 @@ fun LiveFeed(nav: Nav, active: Boolean, topTick: Int = 0) {
             MessageBox(Icons.Rounded.LiveTv, "No one is live right now", text = "Streams show up here as soon as they start")
             if (flags.streams) {
                 Spacer(Modifier.height(16.dp))
-                Button(onClick = nav::goLive, shapes = ButtonDefaults.shapes()) { Text("Go live") }
+                Button(onClick = nav::goLive, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.go_live)) }
             }
         }
         else -> {
@@ -348,7 +348,7 @@ fun LiveScreen(uid: Long, nav: Nav) {
         if (mine) TextButton(
             onClick = nav::goLive,
             modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(4.dp),
-        ) { Text("Settings", color = Color.White) }
+        ) { Text(localized(alochat.app.R.string.settings), color = Color.White) }
     }
 }
 
@@ -397,24 +397,24 @@ fun GoLiveScreen(nav: Nav) {
                         Spacer(Modifier.height(12.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(onClick = { nav.live(s.user.id) }, enabled = s.live, shapes = ButtonDefaults.shapes()) {
-                                Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Preview")
+                                Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(localized(alochat.app.R.string.preview))
                             }
                             if (s.live) OutlinedButton(onClick = { scope.act(snack) { app.api.post<alochat.core.Ok>("/streams/me/stop"); load() } }, shapes = ButtonDefaults.shapes()) {
-                                Icon(Icons.Rounded.Stop, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("End stream")
+                                Icon(Icons.Rounded.Stop, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(localized(alochat.app.R.string.end_stream))
                             }
                         }
                     }
                 }
                 val t = title ?: ""
                 OutlinedTextField(
-                    t, { title = it.take(100) }, label = { Text("Title") }, singleLine = true,
+                    t, { title = it.take(100) }, label = { Text(localized(alochat.app.R.string.title)) }, singleLine = true,
                     supportingText = { Text("${t.length}/100") },
                     trailingIcon = if (t != s.title) ({
-                        TextButton(onClick = { scope.act(snack) { setup = app.api.put("/streams/me", json("title" to t.trim())); snack.showSnackbar("Saved") } }) { Text("Save") }
+                        TextButton(onClick = { scope.act(snack) { setup = app.api.put("/streams/me", json("title" to t.trim())); snack.showSnackbar(localized(alochat.app.R.string.saved)) } }) { Text(localized(alochat.app.R.string.save)) }
                     }) else null,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 )
-                SegmentedGroup(title = "OBS · Settings → Stream → Custom") {
+                SegmentedGroup(title = localized(alochat.app.R.string.obs_settings_stream_custom)) {
                     item {
                         SegmentRow(it, s.server, Icons.Rounded.Dns, overline = "Server", trailing = {
                             IconButton(onClick = { ctx.copyText(s.server) }) { Icon(Icons.Rounded.ContentCopy, "Copy server") }
@@ -435,18 +435,18 @@ fun GoLiveScreen(nav: Nav) {
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                 )
                 SegmentedGroup {
-                    item { SegmentRow(it, "Reset stream key", Icons.Rounded.Refresh, subtitle = "The old key stops working", danger = true) { resetting = true } }
+                    item { SegmentRow(it, "Reset stream key", Icons.Rounded.Refresh, subtitle = localized(alochat.app.R.string.the_old_key_stops_working), danger = true) { resetting = true } }
                 }
             }
         }
     }
     if (resetting) AlertDialog(
         onDismissRequest = { resetting = false },
-        title = { Text("Reset stream key?") },
-        text = { Text("OBS needs the new key. A stream that runs now is cut off.") },
+        title = { Text(localized(alochat.app.R.string.reset_stream_key)) },
+        text = { Text(localized(alochat.app.R.string.obs_needs_the_new_key_a_stream_that_runs_now_is_cut_off)) },
         confirmButton = {
-            TextButton(onClick = { resetting = false; scope.act(snack) { setup = app.api.post("/streams/me/key"); showKey = true } }) { Text("Reset") }
+            TextButton(onClick = { resetting = false; scope.act(snack) { setup = app.api.post("/streams/me/key"); showKey = true } }) { Text(localized(alochat.app.R.string.reset)) }
         },
-        dismissButton = { TextButton(onClick = { resetting = false }) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = { resetting = false }) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }

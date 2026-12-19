@@ -296,7 +296,7 @@ fun ChatsScreen(nav: Nav) {
     var newMenu by remember { mutableStateOf(false) }
     Scaffold(topBar = {
         Column(Modifier.background(MaterialTheme.colorScheme.surface)) {
-            TopAppBar(title = { Text("Messages") }, actions = {
+            TopAppBar(title = { Text(localized(alochat.app.R.string.messages)) }, actions = {
                 IconButton(onClick = { vm.load(pull = true) }) { Icon(Icons.Rounded.Refresh, "Refresh") }
                 Box {
                     IconButton(onClick = { newMenu = true }) { Icon(Icons.Rounded.Edit, "New") }
@@ -445,7 +445,7 @@ private fun ChatRow(app: AloApp, c: Conversation, canReorder: Boolean, onReorder
         },
         headlineContent = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (c.saved) Text("Saved messages", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                if (c.saved) Text(localized(alochat.app.R.string.saved_messages), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 else UserName(c.peer, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
                 if (c.muted) Icon(Icons.Rounded.NotificationsOff, "Muted", Modifier.padding(start = 6.dp).size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (c.pinned) Icon(Icons.Rounded.PushPin, "Pinned", Modifier.padding(start = 6.dp).size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -454,7 +454,7 @@ private fun ChatRow(app: AloApp, c: Conversation, canReorder: Boolean, onReorder
                 header = {
                     ListItem(
                         leadingContent = { if (c.saved) SavedAvatar(44.dp) else Avatar(c.peer.avatar, 44.dp) },
-                        headlineContent = { if (c.saved) Text("Saved messages") else UserName(c.peer) },
+                        headlineContent = { if (c.saved) Text(localized(alochat.app.R.string.saved_messages)) else UserName(c.peer) },
                         supportingContent = { if (!c.saved) Text("@${c.peer.handle}", maxLines = 1) },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     )
@@ -836,7 +836,7 @@ fun ChatScreen(cid: Long, nav: Nav) {
                 if (target != null) vm.edit(target, text) else vm.send(ctx, text, att, at)
                 setText("")
                 editing = null
-                if (at != null) snack.showSnackbar("Scheduled")
+                if (at != null) snack.showSnackbar(localized(alochat.app.R.string.scheduled))
             } finally {
                 sending = false
             }
@@ -846,7 +846,7 @@ fun ChatScreen(cid: Long, nav: Nav) {
     if (scheduling) ScheduleDialog(onDismiss = { scheduling = false }) { at -> doSend(at) }
     var queueOpen by remember { mutableStateOf(false) }
     if (queueOpen) ScheduledQueueSheet(
-        title = "Scheduled",
+        title = localized(alochat.app.R.string.scheduled),
         refreshKey = vm.queueVersion,
         load = { vm.loadScheduled().map { m -> QueueItem(m.id, m.scheduledAt, Dm.preview(vm.payloads[m.id]), vm.payloads[m.id]?.t) } },
         onSendNow = { item -> vm.scheduled.firstOrNull { it.id == item.id }?.let { vm.sendNow(it) } },
@@ -873,7 +873,7 @@ fun ChatScreen(cid: Long, nav: Nav) {
     }
     var chatClear by remember { mutableStateOf(false) }
     if (chatClear) ClearHistoryDialog(peer = vm.conv?.takeIf { !it.saved }?.peer?.name(), onDismiss = { chatClear = false }) { forAll ->
-        scope.act(snack) { vm.clearHistory(forAll); snack.showSnackbar("History cleared") }
+        scope.act(snack) { vm.clearHistory(forAll); snack.showSnackbar(localized(alochat.app.R.string.history_cleared)) }
     }
 
     var searching by remember { mutableStateOf(false) }
@@ -903,7 +903,7 @@ fun ChatScreen(cid: Long, nav: Nav) {
                             if (conv.saved) SavedAvatar(36.dp) else Avatar(conv.peer.avatar, 36.dp)
                             Spacer(Modifier.width(12.dp))
                             Column {
-                                if (conv.saved) Text("Saved messages", style = MaterialTheme.typography.titleMedium)
+                                if (conv.saved) Text(localized(alochat.app.R.string.saved_messages), style = MaterialTheme.typography.titleMedium)
                                 else UserName(conv.peer, style = MaterialTheme.typography.titleMedium)
                                 val sub = when {
                                     conv.saved -> null
@@ -964,7 +964,7 @@ fun ChatScreen(cid: Long, nav: Nav) {
                                         Icon(Icons.AutoMirrored.Rounded.Reply, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                                         Spacer(Modifier.width(8.dp))
                                         Column(Modifier.weight(1f)) {
-                                            if (r.senderId == meId) Text("You", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                                            if (r.senderId == meId) Text(localized(alochat.app.R.string.you), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
                                             else alochat.core.ui.UserName(c.peer, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, small = true)
                                             Text(Dm.preview(vm.payloads[r.id]), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
                                         }
@@ -975,7 +975,7 @@ fun ChatScreen(cid: Long, nav: Nav) {
                                     Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                         Icon(Icons.Rounded.Edit, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
                                         Spacer(Modifier.width(8.dp))
-                                        Text("Editing", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                                        Text(localized(alochat.app.R.string.editing), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
                                         TextAction("Cancel", { editing = null; setText("") })
                                     }
                                 }
@@ -995,7 +995,7 @@ fun ChatScreen(cid: Long, nav: Nav) {
                                     if (rec.phase != RecPhase.Recording) TextField(
                                         value = field,
                                         onValueChange = { if (it.text.length <= alochat.core.Limits.MESSAGE) { field = it; vm.onTyping() } },
-                                        placeholder = { Text("Message") },
+                                        placeholder = { Text(localized(alochat.app.R.string.message)) },
                                         trailingIcon = {
                                             IconButton(onClick = { attachSheet = true }, enabled = !att.full && !sending && editing == null) {
                                                 Icon(Icons.Rounded.AttachFile, "Attach")
@@ -1225,7 +1225,7 @@ private fun Bubble(
             roundFiles.forEach { f -> RoundVideo(f.value?.let { android.net.Uri.fromFile(it).toString() }) }
             voiceFiles.forEach { (r, f) ->
                 if (m.media.firstOrNull { it.id == r.id }?.expired != false && f.value == null) {
-                    Text("Voice message unavailable", style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = 0.7f), modifier = Modifier.padding(10.dp))
+                    Text(localized(alochat.app.R.string.voice_message_unavailable), style = MaterialTheme.typography.bodySmall, color = content.copy(alpha = 0.7f), modifier = Modifier.padding(10.dp))
                 } else VoiceBubble(f.value, r.d ?: 0L, r.wv ?: List(48) { 3 }, content)
             }
             } }, footer = {
@@ -1292,17 +1292,17 @@ private fun Bubble(
     if (confirmDelete) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete message?") },
+            title = { Text(localized(alochat.app.R.string.delete_message)) },
             text = { Column {
-                androidx.compose.material3.TextButton(onClick = { confirmDelete = false; onDelete(false) }, modifier = Modifier.fillMaxWidth()) { Text("Delete for me") }
+                androidx.compose.material3.TextButton(onClick = { confirmDelete = false; onDelete(false) }, modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.delete_for_me)) }
                 androidx.compose.material3.TextButton(
                     onClick = { confirmDelete = false; onDelete(true) },
                     modifier = Modifier.fillMaxWidth(),
                     colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                ) { Text("Delete for everyone") }
+                ) { Text(localized(alochat.app.R.string.delete_for_everyone)) }
             } },
             confirmButton = {},
-            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmDelete = false }) { Text(localized(alochat.app.R.string.cancel)) } },
         )
     }
     viewer?.let { start ->
@@ -1320,17 +1320,17 @@ private val unusedShape = CircleShape
 fun DeleteChatDialog(saved: Boolean, onDismiss: () -> Unit, onDelete: (forAll: Boolean) -> Unit) {
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Delete chat?") },
+        title = { Text(localized(alochat.app.R.string.delete_chat)) },
         text = { Column {
-            androidx.compose.material3.TextButton(onClick = { onDismiss(); onDelete(false) }, modifier = Modifier.fillMaxWidth()) { Text("Delete for me") }
+            androidx.compose.material3.TextButton(onClick = { onDismiss(); onDelete(false) }, modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.delete_for_me)) }
             if (!saved) androidx.compose.material3.TextButton(
                 onClick = { onDismiss(); onDelete(true) },
                 modifier = Modifier.fillMaxWidth(),
                 colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            ) { Text("Delete for both") }
+            ) { Text(localized(alochat.app.R.string.delete_for_both)) }
         } },
         confirmButton = {},
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }
 /** Clear history (the chat stays in the list). [peer] null = Saved messages (only "for me"). */
@@ -1338,11 +1338,11 @@ fun DeleteChatDialog(saved: Boolean, onDismiss: () -> Unit, onDelete: (forAll: B
 fun ClearHistoryDialog(peer: String?, onDismiss: () -> Unit, onClear: (forAll: Boolean) -> Unit) {
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Clear history?") },
+        title = { Text(localized(alochat.app.R.string.clear_history)) },
         text = { Column {
-            Text("All messages in this chat will be removed. The chat stays in your list.", color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Text(localized(alochat.app.R.string.all_messages_in_this_chat_will_be_removed_the_chat_stays_in_your_list), color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 8.dp))
-            androidx.compose.material3.TextButton(onClick = { onDismiss(); onClear(false) }, modifier = Modifier.fillMaxWidth()) { Text("Clear for me") }
+            androidx.compose.material3.TextButton(onClick = { onDismiss(); onClear(false) }, modifier = Modifier.fillMaxWidth()) { Text(localized(alochat.app.R.string.clear_for_me)) }
             if (peer != null) androidx.compose.material3.TextButton(
                 onClick = { onDismiss(); onClear(true) },
                 modifier = Modifier.fillMaxWidth(),
@@ -1350,6 +1350,6 @@ fun ClearHistoryDialog(peer: String?, onDismiss: () -> Unit, onClear: (forAll: B
             ) { Text("Clear for me and $peer") }
         } },
         confirmButton = {},
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
     )
 }

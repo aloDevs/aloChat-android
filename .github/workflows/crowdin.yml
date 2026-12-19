@@ -1,0 +1,34 @@
+name: Crowdin
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - app/src/main/res/values/strings.xml
+      - core/src/main/res/values/strings.xml
+      - crowdin.yml
+      - .github/workflows/crowdin.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Synchronize translations with Crowdin
+        uses: crowdin/github-action@v2
+        with:
+          upload_sources: true
+          download_translations: true
+          localization_branch_name: l10n_crowdin_translations
+          create_pull_request: true
+          pull_request_title: "chore(i18n): update translations"
+          pull_request_body: "Translations synchronized from Crowdin."
+          commit_message: "chore(i18n): update translations"
+        env:
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}

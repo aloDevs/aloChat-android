@@ -239,7 +239,7 @@ fun PostMenu(post: Post, onEdited: (Post) -> Unit, onDeleted: () -> Unit) {
                     scope.act(snack) {
                         app.api.post<kotlinx.serialization.json.JsonObject>("/posts/${post.id}/archive")
                         onDeleted()
-                        snack.showSnackbar("Moved to private")
+                        snack.showSnackbar(localized(alochat.app.R.string.moved_to_private))
                     }
                 }
                 MenuItem("Delete", Icons.Rounded.Delete) { open = false; deleting = true }
@@ -250,7 +250,7 @@ fun PostMenu(post: Post, onEdited: (Post) -> Unit, onDeleted: () -> Unit) {
     }
     if (editing) {
         TextInputDialog(
-            title = "Edit post",
+            title = localized(alochat.app.R.string.edit_post),
             initial = post.text,
             maxLength = alochat.core.Limits.POST,
             allowEmpty = post.media.isNotEmpty(),
@@ -269,7 +269,7 @@ fun PostMenu(post: Post, onEdited: (Post) -> Unit, onDeleted: () -> Unit) {
         ReportDialog(onReport = { r ->
             scope.act(snack) {
                 app.api.post<Ok>("/reports", json("target_type" to "post", "target_id" to post.id, "reason" to r))
-                snack.showSnackbar("Reported")
+                snack.showSnackbar(localized(alochat.app.R.string.reported))
             }
         }, onDismiss = { reporting = false })
     }
@@ -306,7 +306,7 @@ fun PostCard(
             Row(Modifier.padding(start = 28.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.PushPin, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(6.dp))
-                Text("Pinned", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(localized(alochat.app.R.string.pinned), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -375,7 +375,7 @@ fun PostCard(
         val scope = rememberCoroutineScope()
         MediaViewer(post.media.map { ViewerItem(it.url, it.kind == "video") }, start, onSave = { i ->
             val m = post.media[i]
-            scope.act(snack) { SaveMedia.save(app, ctx, m.url, m.kind, post.author.handle); snack.showSnackbar("Saved to gallery") }
+            scope.act(snack) { SaveMedia.save(app, ctx, m.url, m.kind, post.author.handle); snack.showSnackbar(localized(alochat.app.R.string.saved_to_gallery)) }
         }) { viewer = null }
     }
 }
@@ -526,7 +526,7 @@ fun PollView(poll: alochat.core.PollInfo, mine: Boolean, onVote: (Int) -> Unit, 
                 modifier = Modifier.weight(1f),
             )
             if (onShowVotes != null && poll.total > 0 && showResults) {
-                androidx.compose.material3.TextButton(onClick = onShowVotes) { Text("View votes") }
+                androidx.compose.material3.TextButton(onClick = onShowVotes) { Text(localized(alochat.app.R.string.view_votes)) }
             }
         }
     }

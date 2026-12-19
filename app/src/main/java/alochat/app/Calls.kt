@@ -361,7 +361,7 @@ class CallManager(private val app: AloApp) {
         val n = NotificationCompat.Builder(app, AloApp.CH_CALLS)
             .setSmallIcon(R.drawable.ic_stat)
             .setStyle(NotificationCompat.CallStyle.forIncomingCall(person, decline, open))
-            .setContentText("Voice call")
+            .setContentText(localized(alochat.app.R.string.voice_call))
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setFullScreenIntent(open, true)

@@ -98,8 +98,8 @@ fun ScheduleDialog(onDismiss: () -> Unit, initial: String? = null, title: String
     if (step == 0) {
         DatePickerDialog(
             onDismissRequest = onDismiss,
-            confirmButton = { TextButton(onClick = { step = 1 }, enabled = dateState.selectedDateMillis != null) { Text("Next") } },
-            dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+            confirmButton = { TextButton(onClick = { step = 1 }, enabled = dateState.selectedDateMillis != null) { Text(localized(alochat.app.R.string.next)) } },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(localized(alochat.app.R.string.cancel)) } },
         ) { DatePicker(dateState) }
     } else {
         val picked = dateState.selectedDateMillis?.let { ms ->
@@ -114,16 +114,16 @@ fun ScheduleDialog(onDismiss: () -> Unit, initial: String? = null, title: String
             text = {
                 androidx.compose.foundation.layout.Column {
                     TimePicker(timeState)
-                    if (tooSoon) Text("Pick a later time", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    if (tooSoon) Text(localized(alochat.app.R.string.pick_a_later_time), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                 }
             },
             confirmButton = {
                 Button(onClick = {
                     onDismiss()
                     onPick(picked!!.toOffsetDateTime().toString())
-                }, enabled = !tooSoon, shapes = ButtonDefaults.shapes()) { Text("Schedule") }
+                }, enabled = !tooSoon, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.schedule)) }
             },
-            dismissButton = { TextButton(onClick = { step = 0 }) { Text("Back") } },
+            dismissButton = { TextButton(onClick = { step = 0 }) { Text(localized(alochat.app.R.string.back)) } },
         )
     }
 }
@@ -235,7 +235,7 @@ fun ScheduledQueueSheet(
         var value by remember(item.id) { mutableStateOf(item.text ?: "") }
         AlertDialog(
             onDismissRequest = { editing = null },
-            title = { Text("Edit message") },
+            title = { Text(localized(alochat.app.R.string.edit_message)) },
             text = {
                 OutlinedTextField(
                     value, { if (it.length <= alochat.core.Limits.MESSAGE) value = it },
@@ -243,13 +243,13 @@ fun ScheduledQueueSheet(
                 )
             },
             confirmButton = {
-                Button(onClick = { editing = null; run { onEdit(item, value.trim()) } }, shapes = ButtonDefaults.shapes()) { Text("Save") }
+                Button(onClick = { editing = null; run { onEdit(item, value.trim()) } }, shapes = ButtonDefaults.shapes()) { Text(localized(alochat.app.R.string.save)) }
             },
-            dismissButton = { TextButton(onClick = { editing = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { editing = null }) { Text(localized(alochat.app.R.string.cancel)) } },
         )
     }
     moving?.let { item ->
-        ScheduleDialog(onDismiss = { moving = null }, initial = item.at, title = "Move to") { at -> run { onReschedule(item, at) } }
+        ScheduleDialog(onDismiss = { moving = null }, initial = item.at, title = localized(alochat.app.R.string.move_to)) { at -> run { onReschedule(item, at) } }
     }
 }
 
@@ -258,7 +258,7 @@ fun ScheduledQueueSheet(
 fun RoomScheduledSheet(cid: Long, refreshKey: Any?, onDismiss: () -> Unit) {
     val app = LocalContext.current.xd
     ScheduledQueueSheet(
-        title = "Scheduled",
+        title = localized(alochat.app.R.string.scheduled),
         refreshKey = refreshKey,
         load = {
             app.api.get<List<ChatMsg>>("/chats/$cid/messages?scheduled=true").map { QueueItem(it.id, it.scheduledAt, it.preview(), if (it.poll == null) it.text else null) }

@@ -55,7 +55,7 @@ fun ChatSearchBar(query: String, onQuery: (String) -> Unit, onClose: () -> Unit)
         title = {
             TextField(
                 query, onQuery,
-                placeholder = { Text("Search messages") },
+                placeholder = { Text(localized(alochat.app.R.string.search_messages)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(),

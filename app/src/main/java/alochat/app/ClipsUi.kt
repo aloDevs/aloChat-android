@@ -215,7 +215,7 @@ fun ClipsTab(nav: Nav, active: Boolean, topTick: Int = 0) {
             androidx.compose.material3.FilledTonalButton(
                 onClick = { vm.refresh(pull = true) },
                 modifier = Modifier.align(Alignment.TopCenter).padding(top = 56.dp),
-            ) { Text("New videos") }
+            ) { Text(localized(alochat.app.R.string.new_videos)) }
         }
         if (feed != "live") IconButton(onClick = { vm.refresh(pull = true) }, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
             Icon(Icons.Rounded.Refresh, "Refresh", tint = Color.White)
@@ -352,7 +352,7 @@ fun ClipPage(c: Clip, playing: Boolean, nav: Nav, onLike: () -> Unit, onDeleted:
                             scope.act(snack) {
                                 if (c.kind == "video") SaveMedia.save(app, ctx, m0.url, "video", c.author.handle)
                                 else c.media.filter { !it.expired }.forEach { SaveMedia.save(app, ctx, it.url, it.kind, c.author.handle) }
-                                snack.showSnackbar("Saved to gallery")
+                                snack.showSnackbar(localized(alochat.app.R.string.saved_to_gallery))
                             }
                         }
                     }
@@ -366,7 +366,7 @@ fun ClipPage(c: Clip, playing: Boolean, nav: Nav, onLike: () -> Unit, onDeleted:
                     }
                     if (mine) MenuItem("Make private", Icons.Rounded.VisibilityOff) {
                         menu = false
-                        scope.act(snack) { app.api.post<JsonObject>("/clips/${c.id}/archive"); onDeleted(); snack.showSnackbar("Moved to private") }
+                        scope.act(snack) { app.api.post<JsonObject>("/clips/${c.id}/archive"); onDeleted(); snack.showSnackbar(localized(alochat.app.R.string.moved_to_private)) }
                     }
                     if (mine) MenuItem("Delete", Icons.Rounded.Delete) { menu = false; confirmDelete = true }
                     else MenuItem("Report", Icons.Rounded.Flag) { menu = false; reporting = true }
@@ -418,7 +418,7 @@ fun ClipPage(c: Clip, playing: Boolean, nav: Nav, onLike: () -> Unit, onDeleted:
         ReportDialog({ r ->
             scope.act(snack) {
                 app.api.post<Ok>("/reports", json("target_type" to "clip", "target_id" to c.id, "reason" to r))
-                snack.showSnackbar("Reported")
+                snack.showSnackbar(localized(alochat.app.R.string.reported))
             }
         }, { reporting = false })
     }
@@ -559,7 +559,7 @@ fun ClipComments(clipId: Long, authorId: Long, nav: Nav, onDismiss: () -> Unit) 
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(250); runCatching { focus.requestFocus() } }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().fillMaxHeight(0.75f).imePadding()) {
-            Text("Comments", style = MaterialTheme.typography.titleMedium, modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 8.dp))
+            Text(localized(alochat.app.R.string.comments), style = MaterialTheme.typography.titleMedium, modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 8.dp))
             Box(Modifier.weight(1f)) {
                 when {
                     !loaded -> LoadingBox()
@@ -594,7 +594,7 @@ fun ClipComments(clipId: Long, authorId: Long, nav: Nav, onDismiss: () -> Unit) 
             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextField(
                     field, { if (it.text.length <= alochat.core.Limits.COMMENT) field = it },
-                    placeholder = { Text("Add a comment") },
+                    placeholder = { Text(localized(alochat.app.R.string.add_a_comment)) },
                     maxLines = 4,
                     shape = RoundedCornerShape(24.dp),
                     colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent),

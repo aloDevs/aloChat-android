@@ -125,7 +125,7 @@ fun TextModeScreen(story: Boolean, nav: Nav) {
                 val hPx = with(density) { maxHeight.toPx() }
                 val b = bitmap
                 if (b == null) {
-                    Text("Tap to type", color = Color.White.copy(alpha = 0.6f), modifier = Modifier.align(Alignment.Center))
+                    Text(localized(alochat.app.R.string.tap_to_type), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.align(Alignment.Center))
                 } else {
                     val s = hPx / H
                     val bw = b.width * s
@@ -148,7 +148,7 @@ fun TextModeScreen(story: Boolean, nav: Nav) {
                     )
                 }
             }
-            Text("Background", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+            Text(localized(alochat.app.R.string.background), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Backgrounds.forEach { c ->
                     Box(
@@ -162,7 +162,7 @@ fun TextModeScreen(story: Boolean, nav: Nav) {
         }
     }
     if (editing) {
-        TextInputDialog("Text", overlay.text, maxLength = alochat.core.Limits.STORY_TEXT, allowEmpty = true, confirm = "Done",
+        TextInputDialog(localized(alochat.app.R.string.text), overlay.text, maxLength = alochat.core.Limits.STORY_TEXT, allowEmpty = true, confirm = localized(alochat.app.R.string.done),
             onConfirm = { overlay = overlay.copy(text = it.trim()) }, onDismiss = { editing = false })
     }
     LaunchedEffect(Unit) { editing = true }

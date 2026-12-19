@@ -248,7 +248,7 @@ fun RowScope.RecordingInfo(ctl: RecordCtl) {
         Spacer(Modifier.width(12.dp))
         if (!ctl.round) Row(Modifier.weight(1f).height(28.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
             ctl.voice.levels.takeLast(30).forEach { lv -> Box(Modifier.width(3.dp).height((4 + lv).dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp))) }
-        } else Text("Release to stop", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        } else Text(localized(alochat.app.R.string.release_to_stop), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
     }
 }
 

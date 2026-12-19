@@ -160,7 +160,7 @@ fun SearchScreen(nav: Nav) {
                     TextField(
                         value = vm.query,
                         onValueChange = vm::onQuery,
-                        placeholder = { Text("Search aloChat") },
+                        placeholder = { Text(localized(alochat.app.R.string.search_alochat)) },
                         leadingIcon = { Icon(Icons.Rounded.Search, null) },
                         trailingIcon = {
                             if (vm.query.isNotEmpty()) IconButton(onClick = { vm.onQuery("") }) { Icon(Icons.Rounded.Close, "Clear") }
@@ -313,12 +313,12 @@ fun ActivityScreen(nav: Nav) {
     val shown = vm.items.filter { isSystemNotice(it) == (tab == 1) }
     Scaffold(topBar = {
         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) {
-            TopAppBar(title = { Text("Activity") }, actions = {
+            TopAppBar(title = { Text(localized(alochat.app.R.string.activity)) }, actions = {
                 androidx.compose.material3.IconButton(onClick = { vm.load(pull = true) }) { Icon(Icons.Rounded.Refresh, "Refresh") }
             })
             PrimaryTabRow(selectedTabIndex = tab) {
-                Tab(tab == 0, { tab = 0 }, text = { Text("Activity") })
-                Tab(tab == 1, { tab = 1 }, text = { Text("System") })
+                Tab(tab == 0, { tab = 0 }, text = { Text(localized(alochat.app.R.string.activity)) })
+                Tab(tab == 1, { tab = 1 }, text = { Text(localized(alochat.app.R.string.system)) })
             }
         }
     }) { pad ->
@@ -333,7 +333,7 @@ fun ActivityScreen(nav: Nav) {
                         item {
                             ListItem(
                                 leadingContent = { Icon(Icons.Rounded.PersonAdd, null) },
-                                headlineContent = { Text("Follow requests") },
+                                headlineContent = { Text(localized(alochat.app.R.string.follow_requests)) },
                                 trailingContent = { androidx.compose.material3.Badge { Text("$requests") } },
                                 modifier = Modifier.clickable(onClick = nav::followRequests),
                             )
@@ -443,7 +443,7 @@ fun FollowRequestsScreen(nav: Nav) {
                             androidx.compose.material3.Button(
                                 onClick = { scope.act(snack) { app.api.post<Ok>("/me/follow-requests/${r.id}/approve"); items.remove(r) } },
                                 shapes = androidx.compose.material3.ButtonDefaults.shapes(),
-                            ) { Text("Approve") }
+                            ) { Text(localized(alochat.app.R.string.approve)) }
                         }
                     }) { nav.profile(r.id) }
                 }

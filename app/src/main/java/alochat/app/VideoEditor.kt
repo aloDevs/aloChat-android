@@ -410,7 +410,7 @@ fun VideoEditorScreen(path: String, nav: Nav, soundId: Long = 0, soundOffset: Lo
             if (!story) FormatBar(captionField, { captionField = it })
             if (!story) OutlinedTextField(
                 captionField, { if (it.text.length <= alochat.core.Limits.CAPTION) captionField = it },
-                label = { Text("Description") },
+                label = { Text(localized(alochat.app.R.string.description)) },
                 minLines = 2,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -419,7 +419,7 @@ fun VideoEditorScreen(path: String, nav: Nav, soundId: Long = 0, soundOffset: Lo
     }
     if (picking) SoundPicker(sound, onPick = { s, o -> sound = s to o; muted = true }, onClear = { sound = null }, onDismiss = { picking = false })
     if (editingText) {
-        TextInputDialog("Text", overlay.text, maxLength = 120, allowEmpty = true, confirm = "Done",
+        TextInputDialog(localized(alochat.app.R.string.text), overlay.text, maxLength = 120, allowEmpty = true, confirm = localized(alochat.app.R.string.done),
             onConfirm = { overlay = overlay.copy(text = it.trim()) }, onDismiss = { editingText = false })
     }
 }
@@ -502,7 +502,7 @@ fun TextLayer(bmp: Bitmap, overlay: OverlayText, wPx: Float, hPx: Float, frameH:
 @Composable
 fun TextStylePanel(o: OverlayText, onChange: (OverlayText) -> Unit) {
     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Drag to move · pinch to resize · twist to rotate", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(localized(alochat.app.R.string.drag_to_move_pinch_to_resize_twist_to_rotate), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             TextColors.forEach { c ->
                 Box(
@@ -519,11 +519,11 @@ fun TextStylePanel(o: OverlayText, onChange: (OverlayText) -> Unit) {
             TextFont.entries.forEach { f -> FilterChip(o.font == f, { onChange(o.copy(font = f)) }, label = { Text(f.label) }) }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Size", style = MaterialTheme.typography.labelLarge)
+            Text(localized(alochat.app.R.string.size), style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.width(12.dp))
             Slider(o.size, { onChange(o.copy(size = it)) }, valueRange = 0.02f..0.25f, modifier = Modifier.weight(1f))
         }
-        if (o.rotation != 0f) androidx.compose.material3.TextButton(onClick = { onChange(o.copy(rotation = 0f)) }) { Text("Straighten") }
+        if (o.rotation != 0f) androidx.compose.material3.TextButton(onClick = { onChange(o.copy(rotation = 0f)) }) { Text(localized(alochat.app.R.string.straighten)) }
     }
 }
 

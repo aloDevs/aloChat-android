@@ -71,7 +71,7 @@ fun AuthFlow(onCancel: (() -> Unit)? = null) {
         if (page == AuthPage.Start) onCancel?.invoke()
         else page = if (page == AuthPage.Recover) AuthPage.Login else AuthPage.Start
     }
-    AnimatedContent(page, label = "auth") { p ->
+    AnimatedContent(page, label = localized(alochat.app.R.string.auth)) { p ->
         when (p) {
             AuthPage.Start -> StartPage(onLogin = { page = AuthPage.Login }, onRegister = { page = AuthPage.Register })
             AuthPage.Login -> LoginPage(onBack = { page = AuthPage.Start }, onForgot = { page = AuthPage.Recover }, onRegister = { page = AuthPage.Register })
@@ -96,22 +96,22 @@ private fun StartPage(onLogin: () -> Unit, onRegister: () -> Unit) {
             modifier = Modifier.size(120.dp),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Text("xd", fontSize = 44.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                Text(localized(alochat.app.R.string.xd), fontSize = 44.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onPrimaryContainer)
             }
         }
         Spacer(Modifier.height(28.dp))
-        Text("aloChat", style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold)
+        Text(localized(alochat.app.R.string.alochat), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold)
         if (reason != null) {
             Spacer(Modifier.height(16.dp))
             Text(reason!!, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
         }
         Spacer(Modifier.weight(1f))
         Button(onClick = onRegister, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(56.dp)) {
-            Text("Create account", style = MaterialTheme.typography.titleMedium)
+            Text(localized(alochat.app.R.string.create_account), style = MaterialTheme.typography.titleMedium)
         }
         Spacer(Modifier.height(12.dp))
         FilledTonalButton(onClick = onLogin, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(56.dp)) {
-            Text("Sign in", style = MaterialTheme.typography.titleMedium)
+            Text(localized(alochat.app.R.string.sign_in), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -176,7 +176,7 @@ private fun LoginPage(onBack: () -> Unit, onForgot: () -> Unit, onRegister: () -
             )
             OutlinedTextField(
                 recovery, { if (it.length <= 32) recovery = it.uppercase() },
-                label = { Text("Recovery code") }, singleLine = true, keyboardOptions = NoAutoCorrect,
+                label = { Text(localized(alochat.app.R.string.recovery_code)) }, singleLine = true, keyboardOptions = NoAutoCorrect,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -207,7 +207,7 @@ private fun LoginPage(onBack: () -> Unit, onForgot: () -> Unit, onRegister: () -
             )
             OutlinedTextField(
                 code, { v -> code = v.filter(Char::isDigit).take(6) },
-                label = { Text("PIN") }, singleLine = true,
+                label = { Text(localized(alochat.app.R.string.pin)) }, singleLine = true,
                 visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword),
                 textStyle = MaterialTheme.typography.headlineSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit(6f, androidx.compose.ui.unit.TextUnitType.Sp)),
@@ -229,13 +229,13 @@ private fun LoginPage(onBack: () -> Unit, onForgot: () -> Unit, onRegister: () -
                 }
             }
             TextButton(onClick = { resetting = true; error = null }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text("Forgot your PIN?")
+                Text(localized(alochat.app.R.string.forgot_your_pin))
             }
         }
         return
     }
     FormPage("Sign in", onBack) {
-        OutlinedTextField(username, { username = it.trim() }, label = { Text("Username") }, singleLine = true, keyboardOptions = NoAutoCorrect, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(username, { username = it.trim() }, label = { Text(localized(alochat.app.R.string.username)) }, singleLine = true, keyboardOptions = NoAutoCorrect, modifier = Modifier.fillMaxWidth())
         PasswordField(password, { password = it }, "Password")
         ErrorText(error)
         SubmitButton("Sign in", username.isNotEmpty() && password.isNotEmpty(), busy) {
@@ -253,7 +253,7 @@ private fun LoginPage(onBack: () -> Unit, onForgot: () -> Unit, onRegister: () -
                 }
             }
         }
-        TextButton(onClick = onForgot, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Forgot password?") }
+        TextButton(onClick = onForgot, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(localized(alochat.app.R.string.forgot_password)) }
         SwitchAuthLink("No account?", "Create one", onRegister)
     }
 }
@@ -271,13 +271,13 @@ private fun RegisterPage(onBack: () -> Unit, onLogin: () -> Unit) {
     LaunchedEffect(Unit) { app.refreshFlags() }
     val valid = open && USERNAME_RE.matches(username) && password.length in 8..12 && password == confirm
     FormPage("Create account", onBack) {
-        if (!open) Text("Sign-ups are closed for now. Try again later.", color = MaterialTheme.colorScheme.error)
+        if (!open) Text(localized(alochat.app.R.string.sign_ups_are_closed_for_now_try_again_later), color = MaterialTheme.colorScheme.error)
         OutlinedTextField(
             username, { if (it.length <= 32) username = it.trim().lowercase() },
-            label = { Text("Username") },
+            label = { Text(localized(alochat.app.R.string.username)) },
             keyboardOptions = NoAutoCorrect,
             isError = username.isNotEmpty() && !USERNAME_RE.matches(username),
-            supportingText = { Text("4–32 characters: a-z, 0-9, dot and underscore") },
+            supportingText = { Text(localized(alochat.app.R.string.text_4_32_characters_a_z_0_9_dot_and_underscore)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -321,10 +321,10 @@ private fun RecoverPage(onBack: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     FormPage("Reset password", onBack) {
-        OutlinedTextField(username, { username = it.trim() }, label = { Text("Username") }, singleLine = true, keyboardOptions = NoAutoCorrect, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(username, { username = it.trim() }, label = { Text(localized(alochat.app.R.string.username)) }, singleLine = true, keyboardOptions = NoAutoCorrect, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(
             code, { if (it.length <= 32) code = it.uppercase() },
-            label = { Text("Recovery code") },
+            label = { Text(localized(alochat.app.R.string.recovery_code)) },
             singleLine = true,
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
             modifier = Modifier.fillMaxWidth(),
@@ -362,7 +362,7 @@ fun RecoveryCodeScreen(code: String, onDone: () -> Unit) {
             }
         }
         Spacer(Modifier.height(24.dp))
-        Text("Recovery code", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
+        Text(localized(alochat.app.R.string.recovery_code), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(8.dp))
         Text(
             "The only way to reset your password. It won't be shown again.",
@@ -382,16 +382,16 @@ fun RecoveryCodeScreen(code: String, onDone: () -> Unit) {
         TextButton(onClick = { ctx.copyText(code) }) {
             Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp))
             Spacer(Modifier.size(8.dp))
-            Text("Copy")
+            Text(localized(alochat.app.R.string.copy))
         }
         Spacer(Modifier.weight(1f))
         androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(saved, { saved = it })
-            Text("I saved my recovery code")
+            Text(localized(alochat.app.R.string.i_saved_my_recovery_code))
         }
         Spacer(Modifier.height(8.dp))
         Button(onClick = onDone, enabled = saved, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(56.dp)) {
-            Text("Continue", style = MaterialTheme.typography.titleMedium)
+            Text(localized(alochat.app.R.string.continue_action), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -435,7 +435,7 @@ fun BanScreen(me: Me) {
                 }
             }
             Spacer(Modifier.height(28.dp))
-            Text("Your account has been permanently banned", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            Text(localized(alochat.app.R.string.your_account_has_been_permanently_banned), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
             Spacer(Modifier.height(12.dp))
             val body = when (me.ban.appeal) {
                 "rejected" -> "We've reviewed your appeal. Your account will not be restored and will be permanently deleted in 30 days."
@@ -450,11 +450,11 @@ fun BanScreen(me: Me) {
             Spacer(Modifier.height(20.dp))
             when (me.ban.appeal) {
                 "none" -> TextButton(onClick = { appealing = true }) {
-                    Text("Submit an appeal", style = MaterialTheme.typography.titleMedium)
+                    Text(localized(alochat.app.R.string.submit_an_appeal), style = MaterialTheme.typography.titleMedium)
                 }
                 "pending" -> {
-                    Text("Your appeal is under review.", style = MaterialTheme.typography.bodyMedium)
-                    TextButton(onClick = { viewTicket = appealId }, enabled = appealId != null) { Text("View appeal") }
+                    Text(localized(alochat.app.R.string.your_appeal_is_under_review), style = MaterialTheme.typography.bodyMedium)
+                    TextButton(onClick = { viewTicket = appealId }, enabled = appealId != null) { Text(localized(alochat.app.R.string.view_appeal)) }
                 }
             }
             Spacer(Modifier.weight(1f))
@@ -462,7 +462,7 @@ fun BanScreen(me: Me) {
                 onClick = { app.account.signOut(callServer = true) },
                 shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth().height(56.dp),
-            ) { Text("Log out") }
+            ) { Text(localized(alochat.app.R.string.log_out)) }
         }
     }
 }

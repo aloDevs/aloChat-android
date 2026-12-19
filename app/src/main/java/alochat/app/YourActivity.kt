@@ -122,12 +122,12 @@ fun YourActivityScreen(nav: Nav) {
                 navigationIcon = { IconButton(onClick = { selected.clear() }) { Icon(Icons.Rounded.Close, "Cancel") } },
                 actions = { IconButton(onClick = { confirm = selected.toList() }) { Icon(Icons.Rounded.Delete, "Delete") } },
             ) else TopAppBar(
-                title = { Text("Your activity") },
+                title = { Text(localized(alochat.app.R.string.your_activity)) },
                 navigationIcon = { IconButton(onClick = nav::back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
             )
             PrimaryTabRow(selectedTabIndex = tab) {
-                Tab(tab == 0, { tab = 0 }, text = { Text("Comments on posts") })
-                Tab(tab == 1, { tab = 1 }, text = { Text("Comments on videos") })
+                Tab(tab == 0, { tab = 0 }, text = { Text(localized(alochat.app.R.string.comments_on_posts)) })
+                Tab(tab == 1, { tab = 1 }, text = { Text(localized(alochat.app.R.string.comments_on_videos)) })
             }
         }
     }) { pad ->
@@ -179,7 +179,7 @@ fun YourActivityScreen(nav: Nav) {
                                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                                 Spacer(Modifier.height(4.dp))
-                                if (c.blocked) Text("Hidden by aloChat", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
+                                if (c.blocked) Text(localized(alochat.app.R.string.hidden_by_alochat), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
                                 Text(
                                     c.text.ifBlank { if (c.media.isNotEmpty()) "Photo" else "" },
                                     maxLines = 4, overflow = TextOverflow.Ellipsis,
@@ -235,9 +235,9 @@ fun YourActivityScreen(nav: Nav) {
                         }
                         snack.showSnackbar(if (failed == 0) (if (ids.size == 1) "Comment deleted" else "${ids.size} comments deleted") else "Couldn't delete $failed")
                     }
-                }, shapes = ButtonDefaults.shapes(), colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)) { Text("Delete") }
+                }, shapes = ButtonDefaults.shapes(), colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)) { Text(localized(alochat.app.R.string.delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirm = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirm = null }) { Text(localized(alochat.app.R.string.cancel)) } },
         )
     }
 }

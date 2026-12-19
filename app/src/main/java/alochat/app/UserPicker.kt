@@ -87,7 +87,7 @@ fun UserPicker(selected: UserBrief?, onSelect: (UserBrief?) -> Unit, modifier: M
         }
         OutlinedTextField(
             query, { if (it.length <= 40) query = it },
-            label = { Text("Username or ID") },
+            label = { Text(localized(alochat.app.R.string.username_or_id)) },
             singleLine = true,
             trailingIcon = { if (searching) LoadingIndicator(Modifier.size(24.dp)) },
             modifier = Modifier.fillMaxWidth(),
@@ -101,7 +101,7 @@ fun UserPicker(selected: UserBrief?, onSelect: (UserBrief?) -> Unit, modifier: M
             )
         }
         if (query.isNotBlank() && !searching && results.isEmpty()) {
-            Text("No one found", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(8.dp))
+            Text(localized(alochat.app.R.string.no_one_found), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(8.dp))
         }
     }
 }
@@ -125,7 +125,7 @@ fun SendSparksSheet(initial: UserBrief? = null, onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Send Sparks", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text(localized(alochat.app.R.string.send_sparks), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
                     Text(sparks(balance), Modifier.padding(horizontal = 10.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
                 }
@@ -133,15 +133,15 @@ fun SendSparksSheet(initial: UserBrief? = null, onDismiss: () -> Unit) {
             UserPicker(to, { to = it })
             OutlinedTextField(
                 amount, { amount = it.filter(Char::isDigit).take(9) },
-                label = { Text("Amount") },
+                label = { Text(localized(alochat.app.R.string.amount)) },
                 prefix = { Text("$SPARK ") },
                 singleLine = true,
                 isError = n > balance,
-                supportingText = if (n > balance) ({ Text("Not enough Sparks") }) else null,
+                supportingText = if (n > balance) ({ Text(localized(alochat.app.R.string.not_enough_sparks)) }) else null,
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
             )
-            OutlinedTextField(note, { if (it.length <= 200) note = it }, label = { Text("Note") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(note, { if (it.length <= 200) note = it }, label = { Text(localized(alochat.app.R.string.note)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Button(
                 onClick = {
                     val target = to ?: return@Button

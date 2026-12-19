@@ -121,10 +121,10 @@ fun ShareSheet(ref: ShareRef, onDismiss: () -> Unit) {
         }
     }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Text("Share", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+        Text(localized(alochat.app.R.string.share), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
         androidx.compose.material3.OutlinedTextField(
             query, { if (it.length <= 40) query = it },
-            placeholder = { Text("Search people") },
+            placeholder = { Text(localized(alochat.app.R.string.search_people)) },
             leadingIcon = { Icon(Icons.Rounded.Search, null) },
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
@@ -132,7 +132,7 @@ fun ShareSheet(ref: ShareRef, onDismiss: () -> Unit) {
         )
         if (ref.type != "story") ListItem(
             leadingContent = { Icon(Icons.Rounded.Link, null) },
-            headlineContent = { Text("Copy link") },
+            headlineContent = { Text(localized(alochat.app.R.string.copy_link)) },
             modifier = Modifier.clickable {
                 ctx.copyText(if (ref.type == "post") Config.postLink(ref.id) else Config.clipLink(ref.id), "Link copied")
                 onDismiss()
@@ -216,7 +216,7 @@ fun SharedCard(ref: ShareRef, onOpen: () -> Unit) {
         }
         Column(Modifier.padding(10.dp)) {
             when {
-                gone -> Text("Content unavailable", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                gone -> Text(localized(alochat.app.R.string.content_unavailable), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 author == null -> LoadingIndicator(Modifier.size(24.dp))
                 else -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -251,7 +251,7 @@ private fun StoryCard(ref: ShareRef, onOpen: () -> Unit) {
         }
         Spacer(Modifier.width(10.dp))
         Column {
-            Text("Story", style = MaterialTheme.typography.labelLarge)
+            Text(localized(alochat.app.R.string.story), style = MaterialTheme.typography.labelLarge)
             Text(
                 when { gone -> "Story unavailable"; story == null -> "…"; else -> story!!.author.name() },
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

@@ -226,7 +226,7 @@ fun PostScreen(postId: Long, nav: Nav) {
                             TextField(
                                 value = field,
                                 onValueChange = { if (it.text.length <= alochat.core.Limits.COMMENT) field = it },
-                                placeholder = { Text("Add a comment") },
+                                placeholder = { Text(localized(alochat.app.R.string.add_a_comment)) },
                                 maxLines = 5,
                                 shape = RoundedCornerShape(24.dp),
                                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -375,7 +375,7 @@ fun CommentItem(c: Comment, postAuthorId: Long, nav: Nav, onReply: () -> Unit, o
         }
     }
     if (editing) {
-        TextInputDialog("Edit comment", c.text, maxLength = alochat.core.Limits.COMMENT, allowEmpty = c.media.isNotEmpty(), onConfirm = { t ->
+        TextInputDialog(localized(alochat.app.R.string.edit_comment), c.text, maxLength = alochat.core.Limits.COMMENT, allowEmpty = c.media.isNotEmpty(), onConfirm = { t ->
             scope.act(snack) { app.api.patch<Comment>("/comments/${c.id}", json("text" to t)) }
         }, onDismiss = { editing = false })
     }
@@ -388,7 +388,7 @@ fun CommentItem(c: Comment, postAuthorId: Long, nav: Nav, onReply: () -> Unit, o
         ReportDialog(onReport = { r ->
             scope.act(snack) {
                 app.api.post<Ok>("/reports", json("target_type" to "comment", "target_id" to c.id, "reason" to r))
-                snack.showSnackbar("Reported")
+                snack.showSnackbar(localized(alochat.app.R.string.reported))
             }
         }, onDismiss = { reporting = false })
     }

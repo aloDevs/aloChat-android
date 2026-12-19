@@ -7,6 +7,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
+import androidx.annotation.StringRes
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -76,6 +77,7 @@ class AloApp : Application(), SingletonImageLoader.Factory {
 
     @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
     override fun onCreate() {
+        instance = this
         // Use the classic TextToolbar path so our own selection menu replaces the system one.
         androidx.compose.foundation.ComposeFoundationFlags.isNewContextMenuEnabled = false
         super.onCreate()
@@ -167,6 +169,8 @@ class AloApp : Application(), SingletonImageLoader.Factory {
     }
 
     companion object {
+        lateinit var instance: AloApp
+
         const val CH_SERVICE = "service"
         const val CH_MESSAGES = "messages"
         const val CH_ACTIVITY = "activity"
@@ -174,6 +178,9 @@ class AloApp : Application(), SingletonImageLoader.Factory {
         const val CH_ONGOING_CALL = "ongoing_call"
     }
 }
+
+/** Reads a translated app resource from callbacks and background code where stringResource() is unavailable. */
+fun localized(@StringRes id: Int, vararg args: Any): String = AloApp.instance.getString(id, *args)
 
 val Context.xd: AloApp get() = applicationContext as AloApp
 
