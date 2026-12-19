@@ -15,6 +15,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import java.security.KeyStore
+import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -33,7 +34,11 @@ data class StoredAccount(val id: Long, val token: String, val me: Me, val priv: 
 class SessionStore(private val context: Context) {
     companion object {
         const val MAX = 10
+        private const val GCM_IV_LENGTH = 12
+        private const val GCM_TAG_LENGTH = 128
     }
+
+    private val secureRandom = SecureRandom()
 
     private val kAccounts = stringPreferencesKey("accounts")
     private val kActive = longPreferencesKey("active")
@@ -156,13 +161,19 @@ class SessionStore(private val context: Context) {
     }
 
     private fun encrypt(data: ByteArray): ByteArray {
-        val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, masterKey()) }
-        return c.iv + c.doFinal(data)
+        // GCM requires a fresh nonce for every encryption under the same key.
+        // Generate it explicitly instead of relying on provider defaults.
+        val iv = ByteArray(GCM_IV_LENGTH).also(secureRandom::nextBytes)
+        val c = Cipher.getInstance("AES/GCM/NoPadding").apply {
+            init(Cipher.ENCRYPT_MODE, masterKey(), GCMParameterSpec(GCM_TAG_LENGTH, iv))
+        }
+        return iv + c.doFinal(data)
     }
 
     private fun decrypt(data: ByteArray): ByteArray {
+        require(data.size > GCM_IV_LENGTH) { "Invalid encrypted session data" }
         val c = Cipher.getInstance("AES/GCM/NoPadding")
-        c.init(Cipher.DECRYPT_MODE, masterKey(), GCMParameterSpec(128, data, 0, 12))
-        return c.doFinal(data, 12, data.size - 12)
+        c.init(Cipher.DECRYPT_MODE, masterKey(), GCMParameterSpec(GCM_TAG_LENGTH, data, 0, GCM_IV_LENGTH))
+        return c.doFinal(data, GCM_IV_LENGTH, data.size - GCM_IV_LENGTH)
     }
 }
