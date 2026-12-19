@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- aloChat mark derived from Icon_logo.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:strokeColor="#E5E5E5" android:strokeWidth="8.2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M27.8,54C27.8,39.7 39.7,27.8 54,27.8L54,27.8C68.3,27.8 80.2,39.7 80.2,54L80.2,80.2L54,80.2C39.7,80.2 27.8,68.3 27.8,54L27.8,54" />
+</vector>

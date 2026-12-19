@@ -1,0 +1,3 @@
+-keep class org.bouncycastle.crypto.** { *; }
+-dontwarn org.bouncycastle.**
+-keepclassmembers @kotlinx.serialization.Serializable class alochat.** { *; }
