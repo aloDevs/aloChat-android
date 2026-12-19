@@ -154,6 +154,8 @@ class SessionStore(private val context: Context) {
             KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                // Reject callers that try to reuse an IV with this key.
+                .setRandomizedEncryptionRequired(true)
                 .setKeySize(256)
                 .build()
         )

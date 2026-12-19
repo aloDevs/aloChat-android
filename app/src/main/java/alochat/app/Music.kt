@@ -122,7 +122,9 @@ class MusicService : MediaSessionService() {
             .setHandleAudioBecomingNoisy(true)
             .build()
         val open = PendingIntent.getActivity(
-            this, 1, Intent(this, MainActivity::class.java).putExtra("nav", "music"),
+            this, 1, Intent(this, MainActivity::class.java)
+                .putExtra("nav", "music")
+                .putExtra(MainActivity.EXTRA_INTERNAL_NAV_TOKEN, (application as AloApp).internalNavigationToken),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         session = MediaSession.Builder(this, player).setSessionActivity(open).build()

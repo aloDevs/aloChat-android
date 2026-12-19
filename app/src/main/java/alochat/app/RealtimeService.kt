@@ -156,7 +156,10 @@ class RealtimeService : Service() {
     private fun openIntent(nav: String?, req: Int): PendingIntent {
         val i = Intent(this, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        if (nav != null) i.putExtra("nav", nav)
+        if (nav != null) {
+            i.putExtra("nav", nav)
+            i.putExtra(MainActivity.EXTRA_INTERNAL_NAV_TOKEN, (application as AloApp).internalNavigationToken)
+        }
         return PendingIntent.getActivity(this, req, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     }
 

@@ -29,8 +29,15 @@ import alochat.core.SessionStore
 import alochat.core.Updater
 import alochat.core.json
 import com.google.firebase.messaging.FirebaseMessaging
+import java.util.UUID
 
 class AloApp : Application(), SingletonImageLoader.Factory {
+    /**
+     * Only intents created by this process may carry an internal navigation command.
+     * A fresh value per process prevents another application from guessing the marker.
+     */
+    val internalNavigationToken: String = UUID.randomUUID().toString()
+
     lateinit var store: SessionStore
     lateinit var api: Api
     lateinit var realtime: Realtime

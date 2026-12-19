@@ -350,7 +350,10 @@ class CallManager(private val app: AloApp) {
     /** Full-screen incoming call notification (also wakes the screen / shows over the lock screen). */
     private fun showIncoming(from: UserBrief) {
         val open = PendingIntent.getActivity(
-            app, 41, Intent(app, MainActivity::class.java).putExtra("nav", "call:").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            app, 41, Intent(app, MainActivity::class.java)
+                .putExtra("nav", "call:")
+                .putExtra(MainActivity.EXTRA_INTERNAL_NAV_TOKEN, app.internalNavigationToken)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val decline = PendingIntent.getService(
@@ -404,7 +407,10 @@ class CallService : Service() {
         if (intent?.action == ACTION_DECLINE) { calls.decline(); stopSelf(); return START_NOT_STICKY }
         if (intent?.action == ACTION_HANGUP) { calls.hangup(); stopSelf(); return START_NOT_STICKY }
         val open = PendingIntent.getActivity(
-            this, 43, Intent(this, MainActivity::class.java).putExtra("nav", "call:").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            this, 43, Intent(this, MainActivity::class.java)
+                .putExtra("nav", "call:")
+                .putExtra(MainActivity.EXTRA_INTERNAL_NAV_TOKEN, (application as AloApp).internalNavigationToken)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val hang = PendingIntent.getService(this, 44, Intent(this, CallService::class.java).setAction(ACTION_HANGUP), PendingIntent.FLAG_IMMUTABLE)

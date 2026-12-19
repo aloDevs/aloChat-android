@@ -47,7 +47,7 @@ captures/
 .idea/dictionaries
 .idea/libraries
 .idea/caches
-
+.idea/
 # Keystore files
 # Uncomment the following lines if you do not want to check your keystore files in.
 #*.jks
@@ -336,3 +336,4 @@ $RECYCLE.BIN/
 
 # End of https://www.gitignore.io/api/java,linux,macos,windows,android,intellij,androidstudio
 admin/
+.pre-commit-config.yaml

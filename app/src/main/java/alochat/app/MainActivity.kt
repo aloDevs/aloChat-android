@@ -305,6 +305,10 @@ object UpdateState {
 }
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        const val EXTRA_INTERNAL_NAV_TOKEN = "alochat.internal_navigation_token"
+    }
+
     private val pendingNav = MutableStateFlow<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -321,12 +325,15 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIntent(intent: Intent?) {
         intent ?: return
-        intent.getStringExtra("nav")?.let { raw ->
+        val app = applicationContext as AloApp
+        val trustedNav = intent.getStringExtra(EXTRA_INTERNAL_NAV_TOKEN)
+            ?.takeIf { it == app.internalNavigationToken }
+            ?.let { intent.getStringExtra("nav") }
+        trustedNav?.let { raw ->
             var nav = raw
             if (raw.startsWith("acct:")) {
                 val acc = raw.substringAfter("acct:").substringBefore(";").toLongOrNull()
                 nav = raw.substringAfter(";", "")
-                val app = applicationContext as AloApp
                 if (acc != null && acc != app.store.me.value?.id) app.account.switchTo(acc)
             }
             pendingNav.value = nav.ifBlank { null }
